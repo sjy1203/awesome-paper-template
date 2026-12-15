@@ -1,0 +1,56 @@
+% Sample sections shared by main.tex and the variant-*.tex files. Replace with your report.
+\section{Introduction}
+This is a sample report built with the template in this folder. Replace the text, keep the
+structure. Technical reports of large language models usually open with a short statement of
+what was built, followed by the headline results~\citep{hoffmann2022chinchilla,dubey2024llama3}.
+Reports from different labs share layouts because they share class files: several of them are
+adapted from the same few templates~\citep{gemma2025gemma3,deepseek2024v3,qwen2025qwen3,kimi2025k2}.
+
+Our contributions are:
+\begin{itemize}
+  \item a model, described in Section~\ref{sec:model};
+  \item an evaluation on standard benchmarks, summarised in Table~\ref{tab:results};
+  \item open weights and code, linked on the first page.
+\end{itemize}
+
+\section{Model}\label{sec:model}
+The model is a decoder-only Transformer trained on $D$ tokens with a compute budget of
+$C \approx 6ND$ FLOPs, where $N$ is the number of parameters. Figure~\ref{fig:results} shows the
+caption style of this template.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=0.032cm]
+    \foreach \x/\v/\c in {0/62/gray!45, 1/71/gray!45, 2/78/gray!45, 3/86/accentcolor}{
+      \fill[\c] (\x*1.7,0) rectangle ++(1.1,\v);
+      \node[above, font=\scriptsize] at (\x*1.7+0.55,\v) {\v};
+    }
+    \draw[gray] (-0.3,0) -- (6.5,0);
+    \foreach \x/\n in {0/Baseline A, 1/Baseline B, 2/Baseline C, 3/Ours}{
+      \node[below, font=\scriptsize] at (\x*1.7+0.55,0) {\n};
+    }
+  \end{tikzpicture}
+  \caption{Benchmark scores of our model and three baselines. The numbers are placeholders.}
+  \label{fig:results}
+\end{figure}
+
+\section{Results}
+\begin{table}[htbp]
+  \centering
+  \caption{Placeholder results. Use \texttt{booktabs} rules and keep the table narrow.}
+  \label{tab:results}
+  \begin{tabular}{lccc}
+    \toprule
+    Model & Reasoning & Coding & Knowledge \\
+    \midrule
+    Baseline A & 61.2 & 48.0 & 70.4 \\
+    Baseline B & 66.5 & 55.1 & 72.9 \\
+    Ours       & \textbf{71.8} & \textbf{60.3} & \textbf{75.2} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+The results in Table~\ref{tab:results} are placeholders.
+
+\section{Contributions}
+List the full author list here, as most labs do, and keep only the team name on the first page.
+

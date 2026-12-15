@@ -1,0 +1,223 @@
+% Style manual of the ERNIE template: one component per page. Compile with pdfLaTeX (set as main document).
+\pdfoutput=1
+\documentclass{ernie}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{algpseudocode}
+
+\title{ERNIE Template Style Manual: Components and conventions}
+\ERNIEsetup{
+  date={December 2026}, version={v2.0},
+  subject={Style manual of the ERNIE LaTeX template},
+  keywords={LaTeX template, technical report, style manual}
+}
+\input{authors}
+\newtheorem{theorem}{Theorem}
+
+\newcommand{\swatch}[2]{\textcolor{#1}{\rule[-.25ex]{1.6em}{1.1em}} & \texttt{#1} & \texttt{\##2}}
+
+\begin{document}
+\begin{titlepanel}
+\maketitle
+\begin{abstract}
+This manual shows each part of the ERNIE template on a page of its own: the two document types and their
+options, headings and text, colours, tables, plots, algorithms and theorems, contributor lists, and
+references with back-references. Every example is set with the commands it describes, so the source of
+this file doubles as a reference. All numbers in the examples are made up for illustration.
+\end{abstract}
+\end{titlepanel}
+
+\section{Document types and options}\label{sec:types}
+The class has two document types. A \emph{report} opens with a cover page and a contents page and lists,
+after each reference, the pages that cite it. A \emph{conference} paper starts the text on the first page,
+for research papers and for the arXiv version of a paper accepted at ACL, ICLR or a similar venue.
+\begin{table}[H]
+\caption{Class options. Write them as \texttt{\textbackslash documentclass[conference,pagella]\{ernie\}}.}
+\label{tab:options}
+\centering
+\begin{tabular}{@{}w{l}{.28\linewidth}w{l}{.66\linewidth}@{}}
+\toprule
+\thd{Option} & \thd{Effect}\\
+\midrule
+\texttt{report} & Default. Cover page, contents page, back-references.\\
+\texttt{conference} & Text starts on page 1; no contents page and no back-references.\\
+\texttt{times}, \texttt{pagella} & Body text in Times (default) or Palatino.\\
+\texttt{toc}, \texttt{notoc} & Add or drop the contents page, whatever the type.\\
+\texttt{backrefs}, \texttt{nobackrefs} & Add or drop the ``Cited on page'' lines.\\
+\texttt{noalgorithm} & Leave the \texttt{algorithm} float to another package.\\
+\bottomrule
+\end{tabular}
+\end{table}
+Submissions to a conference must use the venue's own style file. Load \texttt{ernie-kit.sty} in that
+template to keep the colours, table marks, plot styles and contributor lists of
+Sections~\ref{sec:colours} to~\ref{sec:contributors}; it does not change the page layout or the fonts.
+
+\clearpage
+\section{Headings and text}\label{sec:text}
+Section numbers hang in the left margin, so every heading and every line of text start at the same edge.
+Paragraphs are separated by a small space instead of an indent.
+\subsection{A subsection heading}
+Body text is set in 11\,pt Times with about 104 characters per line, close to most single-column reports
+of large language models. The \texttt{pagella} option switches to Palatino.\footnote{Footnotes use the
+standard \texttt{\textbackslash footnote} command.}
+\subsubsection{A subsubsection heading}
+\paragraph{Run-in heading.} The fourth level runs into its paragraph.
+\begin{contributions}
+\item The \texttt{contributions} list numbers short items with circled figures.
+\item Use it for the list of contributions in the introduction.
+\end{contributions}
+
+\clearpage
+\section{Colours}\label{sec:colours}
+\begin{table}[H]
+\caption{Named colours from \texttt{ernie-kit.sty}. The plot colours \texttt{ernie1} to \texttt{ernie6} are used
+in this order by the pgfplots styles and by \texttt{ernie.mplstyle}.}
+\label{tab:colours}
+\centering
+\begin{tabular}{@{}cll@{\hspace{3em}}cll@{}}
+\toprule
+& \thd{Name} & \thd{Value} & & \thd{Name} & \thd{Value}\\
+\midrule
+\swatch{Deep}{002756} & \swatch{ernie1}{1565DD}\\
+\swatch{Accent}{285D99} & \swatch{ernie2}{8FA3B8}\\
+\swatch{Azure}{0F5ECD} & \swatch{ernie3}{C3CFDB}\\
+\swatch{Slate}{465D76} & \swatch{ernie4}{A9570A}\\
+\swatch{Hairline}{C8D7E8} & \swatch{ernie5}{2E8B78}\\
+\swatch{Mist}{F5F9FF} & \swatch{ernie6}{EB3545}\\
+\swatch{pcoolL}{F1F5F9} & \swatch{ernieup}{1E8A5A}\\
+\swatch{pwarmL}{F9F5ED} & \swatch{erniedown}{EB3545}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Tables}\label{sec:tables}
+Captions go above tables. \texttt{\textbackslash thd} sets a header and \texttt{\textbackslash subhead} a
+second header row. \texttt{\textbackslash best} and \texttt{\textbackslash second} mark the two best scores
+in a column, \texttt{\textbackslash ernierow} shades the row of the model the report is about, and
+\texttt{\textbackslash up} and \texttt{\textbackslash down} give the change from a reference model.
+\begin{table}[H]
+\caption{An illustrative results table. Bold marks the best score in a column, underline the second best.
+The arrows give the change from ERNIE-X~Base.}
+\label{tab:results}
+\centering
+\begin{tabular}{@{}w{l}{.25\linewidth}*{4}{w{r}{.15\linewidth}}@{}}
+\toprule
+\thd{Model} & \thd{Reasoning} & \thd{Coding} & \thd{Knowledge} & \thd{Average}\\
+ & \subhead{4 tasks} & \subhead{3 tasks} & \subhead{5 tasks} & \\
+\midrule
+Model A & 74.0 & \second{60.4} & 82.1 & 72.2\\
+Model B & 70.2 & 58.9 & \best{84.0} & 71.0\\
+ERNIE-X Base & 73.1 & 57.2 & 80.5 & 70.3\\
+\ernierow
+ERNIE-X & \best{78.3}\,\up{5.2} & \best{63.8}\,\up{6.6} & \second{83.5}\,\up{3.0} & \best{75.2}\,\up{4.9}\\
+\midrule
+ERNIE-X (no RL) & \second{75.0}\,\up{1.9} & 56.8\,\down{0.4} & 81.0\,\up{0.5} & \second{70.9}\,\up{0.6}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Plots}\label{sec:plots}
+With \texttt{\textbackslash usepackage\{pgfplots\}}, the styles \texttt{ernie} and \texttt{ernie bars} set
+axes, grid, type and colours to match the text. The model the report is about comes first and gets the
+brand blue; other models follow in greys. For matplotlib, \texttt{plt.style.use("ernie.mplstyle")} gives
+the same colours and sizes and embeds TrueType fonts, which conference checkers require.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ernie bars, width=\linewidth, height=5.4cm, ylabel={Score}, ymax=100,
+    symbolic x coords={Reasoning,Coding,Knowledge,Average}]
+\addplot coordinates {(Reasoning,78.3) (Coding,63.8) (Knowledge,83.5) (Average,75.2)};
+\addplot coordinates {(Reasoning,74.0) (Coding,60.4) (Knowledge,82.1) (Average,72.2)};
+\addplot coordinates {(Reasoning,70.2) (Coding,58.9) (Knowledge,84.0) (Average,71.0)};
+\legend{ERNIE-X, Model A, Model B}
+\end{axis}
+\end{tikzpicture}
+\caption{The \texttt{ernie bars} style, with the numbers of Table~\ref{tab:results}.}
+\label{fig:bars}
+\end{figure}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ernie, width=.62\linewidth, height=4.6cm, xlabel={Training tokens (T)}, ylabel={Loss},
+    legend pos=north east, xmin=0, xmax=10]
+\addplot+[mark=none] coordinates {(0.5,3.10) (1,2.80) (2,2.52) (4,2.31) (6,2.21) (8,2.15) (10,2.11)};
+\addplot+[mark=none] coordinates {(0.5,3.18) (1,2.90) (2,2.63) (4,2.43) (6,2.34) (8,2.28) (10,2.25)};
+\legend{ERNIE-X, Baseline}
+\end{axis}
+\end{tikzpicture}
+\caption{The \texttt{ernie} style for line plots.}
+\label{fig:lines}
+\end{figure}
+
+\clearpage
+\section{Algorithms and theorems}\label{sec:algorithms}
+The class provides the \texttt{algorithm} float. It works with \texttt{algpseudocode}, as below; with
+\texttt{algorithm2e} the class steps aside. \texttt{amsthm} is loaded, so \texttt{\textbackslash newtheorem}
+works directly.
+\begin{algorithm}[H]
+\caption{Count the padding of a batch order}
+\label{alg:padding}
+\begin{algorithmic}[1]
+\State $T \gets 0$, $C \gets 0$
+\For{each batch $b$}
+  \State $T \gets T + \sum_{i \in b} \ell_i$, \quad $C \gets C + n_b m_b$
+\EndFor
+\State \Return $C - T$, $(C-T)/C$
+\end{algorithmic}
+\end{algorithm}
+\begin{theorem}\label{thm:sorted}
+For batches of two, pairing sequences in order of length never needs more padding than any other pairing.
+\end{theorem}
+\begin{proof}
+Swapping two members of different pairs so that each pair holds closer lengths does not increase the
+longer length of either pair.
+\end{proof}
+
+\clearpage
+\section{Contributors}\label{sec:contributors}
+\texttt{\textbackslash ERNIEcontributorgroup} takes a heading and a comma-separated list of names and sorts
+them by family name, the last word of each name; the \texttt{nosort} option keeps the given order.
+\texttt{\textbackslash ERNIEcontributors[3]} sets all groups in three columns. The names below are
+historical mathematicians and computer scientists, used as placeholders.
+\ERNIEcontributorgroup[nosort]{Project leads}{Ada Lovelace, Alan Turing}
+\ERNIEcontributorgroup{Core contributors}{Grace Hopper, Claude Shannon, John von Neumann, Edsger Dijkstra,
+  Emmy Noether, Shiing-Shen Chern}
+\ERNIEcontributorgroup{Contributors}{Srinivasa Ramanujan, Luogeng Hua, Hui Liu, Chongzhi Zu, Kurt G\"odel,
+  Sofia Kovalevskaya, Henri Poincar\'e, David Hilbert, Carl Friedrich Gauss}
+\ERNIEcontributors[3]
+
+\clearpage
+\section{References}\label{sec:references}
+Citations are author--year by default: \citet{kaplan2020scaling} for a citation in the text and
+\citep{vaswani2017attention,hoffmann2022training} in parentheses. \texttt{\textbackslash
+setcitestyle\{numbers,square\}} switches to numbers. In a report, each reference ends with the pages that
+cite it; \citet{hoffmann2022training} is cited again here so that its entry lists two pages.
+
+\begin{thebibliography}{3}
+\bibitem[Hoffmann et~al.(2022)]{hoffmann2022training}
+Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, et~al. 2022.
+\newblock Training compute-optimal large language models.
+\newblock \emph{arXiv preprint arXiv:2203.15556}.
+
+\bibitem[Kaplan et~al.(2020)]{kaplan2020scaling}
+Jared Kaplan, Sam McCandlish, Tom Henighan, et~al. 2020.
+\newblock Scaling laws for neural language models.
+\newblock \emph{arXiv preprint arXiv:2001.08361}.
+
+\bibitem[Vaswani et~al.(2017)]{vaswani2017attention}
+Ashish Vaswani, Noam Shazeer, Niki Parmar, et~al. 2017.
+\newblock Attention is all you need.
+\newblock In \emph{Advances in Neural Information Processing Systems 30}.
+
+\end{thebibliography}
+
+\appendix
+\section{Tagged PDF}\label{app:tagging}
+A tagged PDF carries the document structure for screen readers. To produce one, uncomment the
+\texttt{\textbackslash DocumentMetadata} line at the top of \texttt{main.tex}. It needs a recent TeX
+distribution (TeX Live 2025, as on Overleaf). Tagging is still being added to some packages, so the log
+lists a few structure warnings; the PDF is complete. Check that the TeX version accepts the line before
+sending the source to arXiv.
+\end{document}

@@ -1,0 +1,12 @@
+% Optional partner logo. Place partner-logo.pdf or partner-logo.png in logos/.
+\IfFileExists{logos/partner-logo.pdf}
+  {\ERNIEsetup{partner-logo={logos/partner-logo.pdf}}}
+  {\IfFileExists{logos/partner-logo.png}
+    {\ERNIEsetup{partner-logo={logos/partner-logo.png}}}{}}
+
+\ERNIEaffiliation{ERNIE Team, Baidu}
+\ERNIEaffiliation{Partner Institution}
+\ERNIEauthor[lead=lead@example.org]{First Author}{1}
+\ERNIEauthor[intern]{Second Author}{2}
+\ERNIEauthor{Third Author}{1,2}
+\ERNIEauthor[corresponding=contact@example.org]{Last Author}{2}

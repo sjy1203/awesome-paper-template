@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If this repository helps your work, please cite it as below."
+title: "Awesome Paper Template: LaTeX Templates and a Family Tree of LLM Technical Reports"
+type: software
+authors:
+  - family-names: "Shang"
+    given-names: "Junyuan"
+url: "https://github.com/sjy1203/awesome-paper-template"
+repository-code: "https://github.com/sjy1203/awesome-paper-template"
+license:
+  - MIT
+  - CC-BY-SA-4.0
+  - CC-BY-4.0
+keywords:
+  - latex
+  - latex template
+  - overleaf
+  - arxiv
+  - technical report
+  - large language models

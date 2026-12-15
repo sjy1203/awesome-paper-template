@@ -1,0 +1,138 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ernie-kit}[2026/12/15 v2.0 ERNIE colours, table marks, plot styles and contributor lists]
+% ernie.cls loads this file. It also works on its own inside other templates (ACL, ICLR, NeurIPS):
+% it defines colours and commands and leaves the page layout and fonts alone.
+\RequirePackage{xcolor}
+\RequirePackage{colortbl}
+\RequirePackage{graphicx,pifont,multicol}
+
+% Palette
+\definecolor{Deep}{HTML}{002756}
+\definecolor{Azure}{HTML}{0F5ECD}
+\definecolor{Slate}{HTML}{465D76}
+\definecolor{Hairline}{HTML}{C8D7E8}
+\definecolor{Link}{HTML}{32577D}
+\definecolor{Accent}{HTML}{285D99}
+\definecolor{Reference}{HTML}{455F79}
+\colorlet{pcool}{Accent}
+\definecolor{pcoolL}{HTML}{F1F5F9}
+\definecolor{pwarm}{HTML}{A9570A}
+\definecolor{pwarmL}{HTML}{F9F5ED}
+\definecolor{Vermilion}{HTML}{EB3545}
+\definecolor{Cobalt}{HTML}{1565DD}
+\definecolor{Mist}{HTML}{F5F9FF}
+% Plot colours: ERNIE first, other models in two greys, then three accents (same order as ernie.mplstyle)
+\colorlet{ernie1}{Cobalt}
+\definecolor{ernie2}{HTML}{8FA3B8}
+\definecolor{ernie3}{HTML}{C3CFDB}
+\colorlet{ernie4}{pwarm}
+\definecolor{ernie5}{HTML}{2E8B78}
+\colorlet{ernie6}{Vermilion}
+\definecolor{ernieup}{HTML}{1E8A5A}
+\colorlet{erniedown}{Vermilion}
+
+% Table headers and marks
+\providecommand\ernie@sb{\bfseries}
+\newcommand{\thd}[1]{{\sffamily\ernie@sb\color{Deep}#1}}
+\newcommand{\subhead}[1]{{\sffamily\mdseries\color{Slate}#1}}
+\newcommand{\smallhead}[1]{{\fontsize{7.95}{9.2}\selectfont\subhead{#1}}}
+\newcommand{\best}[1]{\textbf{#1}}
+\newcommand{\second}[1]{\underline{#1}}
+\newcommand{\ernierow}{\rowcolor{pcoolL}}
+\newcommand{\ernie@delta}[3]{{\scriptsize\textcolor{#1}{\raisebox{.12ex}{\scalebox{.62}{\ding{#2}}}\,#3}}}
+\newcommand{\up}[1]{\ernie@delta{ernieup}{115}{#1}}
+\newcommand{\down}[1]{\ernie@delta{erniedown}{116}{#1}}
+
+% pgfplots styles, set up only when the document loads pgfplots
+\newcommand\ernie@plotstyles{%
+  \pgfplotscreateplotcyclelist{ernie}{%
+    {ernie1,mark=*,mark options={fill=ernie1}},{ernie2,mark=square*,mark options={fill=ernie2}},%
+    {ernie3,mark=triangle*,mark options={fill=ernie3}},{ernie4,mark=diamond*,mark options={fill=ernie4}},%
+    {ernie5,mark=pentagon*,mark options={fill=ernie5}},{ernie6,mark=o}}%
+  \pgfplotscreateplotcyclelist{ernie bars}{%
+    {ernie1,fill=ernie1},{ernie2,fill=ernie2},{ernie3,fill=ernie3},{ernie4,fill=ernie4},{ernie5,fill=ernie5},%
+    {ernie6,fill=ernie6}}%
+  \pgfplotsset{
+    ernie/.style={axis lines*=left, axis line style={draw=Slate!55,line width=.5pt},
+      every tick/.style={draw=Slate!55,line width=.5pt}, major tick length=2pt, tick align=outside,
+      ymajorgrids, grid style={draw=Hairline,line width=.4pt}, scaled ticks=false,
+      /pgf/number format/assume math mode=true,
+      tick label style={font=\sffamily\scriptsize,text=Slate}, label style={font=\sffamily\footnotesize,text=Deep},
+      title style={font=\sffamily\bfseries\footnotesize,text=Deep},
+      legend style={font=\sffamily\scriptsize,draw=none,fill=none,text=Slate}, legend cell align=left,
+      cycle list name=ernie, every axis plot/.append style={line width=1.1pt}},
+    ernie bars/.style={ernie, ybar=2.4pt, bar width=10pt, ymin=0, enlarge x limits=.14, xtick=data,
+      xtick style={draw=none}, cycle list name=ernie bars, every axis plot/.append style={draw=none},
+      nodes near coords, every node near coord/.append style={font=\sffamily\fontsize{5.6}{6}\selectfont,
+        text=Slate,/pgf/number format/.cd,fixed,fixed zerofill,precision=1,assume math mode=true},
+      legend style={at={(.5,1.03)},anchor=south,legend columns=-1,
+        /tikz/every even column/.append style={column sep=7pt}}},
+    ernie highlight/.style={fill=ernie1,draw=none}}}
+\AtBeginDocument{\@ifpackageloaded{pgfplots}{\ernie@plotstyles}{}}
+
+% Contributor lists: \ERNIEcontributorgroup[nosort]{Heading}{Name One, Name Two, ...}, then \ERNIEcontributors[3].
+% Names are sorted by the last word (the family name in "Given Family" order) unless nosort is given.
+\ExplSyntaxOn
+\seq_new:N \g__ernie_groups_seq
+\int_new:N \g__ernie_group_int
+\bool_new:N \l__ernie_nosort_bool
+\seq_new:N \l__ernie_names_seq
+\seq_new:N \l__ernie_words_seq
+\tl_new:N \l__ernie_last_tl
+\str_new:N \l__ernie_a_str
+\seq_new:N \l__ernie_keyed_seq
+\keys_define:nn { ernie/contributors } { nosort .bool_set:N = \l__ernie_nosort_bool , nosort .default:n = true }
+\cs_new_protected:Npn \__ernie_key:Nn #1#2
+  {
+    \seq_set_split:Nnn \l__ernie_words_seq { ~ } {#2}
+    \seq_pop_right:NN \l__ernie_words_seq \l__ernie_last_tl
+    \str_set:Ne #1 { \str_lowercase:f { \tl_to_str:V \l__ernie_last_tl \c_space_tl \tl_to_str:n {#2} } }
+    \regex_replace_all:nnN { [^a-z\s\x{80}-\x{FF}] } { } #1
+  }
+\NewDocumentCommand \ERNIEcontributorgroup { O{} m m }
+  {
+    \group_begin:
+      \keys_set:nn { ernie/contributors } {#1}
+      \seq_set_from_clist:Nn \l__ernie_names_seq {#3}
+      \bool_if:NF \l__ernie_nosort_bool
+        {
+          \seq_clear:N \l__ernie_keyed_seq
+          \seq_map_inline:Nn \l__ernie_names_seq
+            {
+              \__ernie_key:Nn \l__ernie_a_str {##1}
+              \seq_put_right:Ne \l__ernie_keyed_seq { { \l__ernie_a_str } { \exp_not:n {##1} } }
+            }
+          \seq_sort:Nn \l__ernie_keyed_seq
+            {
+              \str_compare:eNeTF { \use_i:nn ##1 } > { \use_i:nn ##2 }
+                { \sort_return_swapped: } { \sort_return_same: }
+            }
+          \seq_set_map:NNn \l__ernie_names_seq \l__ernie_keyed_seq { \use_ii:nn ##1 }
+        }
+      \int_gincr:N \g__ernie_group_int
+      \seq_gclear_new:c { g__ernie_group_ \int_use:N \g__ernie_group_int _seq }
+      \seq_gset_eq:cN { g__ernie_group_ \int_use:N \g__ernie_group_int _seq } \l__ernie_names_seq
+      \seq_gput_right:Ne \g__ernie_groups_seq { { \exp_not:n {#2} } { \int_use:N \g__ernie_group_int } }
+    \group_end:
+  }
+\cs_new_protected:Npn \__ernie_group:nnn #1#2#3
+  {
+    \par \addvspace { 9pt plus 2pt }
+    { \sffamily \ernie@sb \fontsize { 10.5 } { 13 } \selectfont \color { Deep } #1 \par }
+    \nopagebreak \vspace { 2pt }
+    \begin { multicols } {#3}
+      \raggedright \fontsize { 9.8 } { 12.4 } \selectfont
+      \seq_use:cn { g__ernie_group_ #2 _seq } { \par }
+    \end { multicols }
+  }
+\NewDocumentCommand \ERNIEcontributors { O{3} }
+  {
+    \group_begin:
+      \setlength \multicolsep { 3pt plus 1pt }
+      \setlength \columnsep { 1.6em }
+      \raggedcolumns
+      \seq_map_inline:Nn \g__ernie_groups_seq { \__ernie_group:nnn ##1 {#1} }
+    \group_end:
+  }
+\ExplSyntaxOff
+\endinput

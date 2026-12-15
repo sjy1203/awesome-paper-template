@@ -1,0 +1,33 @@
+% Sample report for dmstyle.cls (DeepMind-style). Compile with pdfLaTeX + BibTeX.
+% Options: logo, twocolumn, copyright, nonumbering, internal, address,
+%          palatino | lmodern, centertitle, abstractheading, plainabstract
+%   DeepSeek-like: \documentclass[11pt, a4paper, logo, copyright, nonumbering, palatino, centertitle, abstractheading]{dmstyle}
+%   NVIDIA-like:   \documentclass[11pt, a4paper, logo, copyright, lmodern, plainabstract]{dmstyle} + \titlecolor{OliveGreen}
+\documentclass[11pt, a4paper, logo, copyright]{dmstyle}
+\usepackage[authoryear, sort&compress, round]{natbib}
+\colorlet{accentcolor}{blue!70!black}
+
+\title{Your Model: A Technical Report Template}
+\organization{Your Lab}
+\orgaddress{Your Lab, 1 Example Road, City, Country}
+% \logofile{logo.pdf}  % put your own logo file next to main.tex
+\author[*]{Your Lab Team}
+\correspondingauthor{team@example.org}
+\paperurl{https://github.com/your-org/your-model}
+\renewcommand{\today}{2026-12-12}  % fix the date shown top right
+
+\begin{abstract}
+This template reproduces the layout of the Google DeepMind report class: logo top left, ISO date
+top right, a large left-aligned title, a team byline, an abstract set entirely in bold, captions
+written as Figure 1 | and a copyright line at the foot of the first page. It contains no company
+logo or brand text. Turn on the palatino, centertitle and abstractheading options for the
+DeepSeek variant, or lmodern with a green title for the NVIDIA variant.
+\end{abstract}
+
+\begin{document}
+\maketitle
+\input{content}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

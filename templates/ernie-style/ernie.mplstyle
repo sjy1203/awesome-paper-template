@@ -1,0 +1,51 @@
+# ERNIE figure style for matplotlib: plt.style.use("ernie.mplstyle")
+# Colours, line weights and type sizes match ernie.cls; the default size fills the text width (160 mm).
+# Colours are written without "#" because "#" starts a comment in style files.
+
+font.family: sans-serif
+font.sans-serif: Source Sans 3, Source Sans Pro, Arial, Helvetica, DejaVu Sans
+font.size: 8.5
+axes.titlesize: 9
+axes.titleweight: semibold
+axes.titlecolor: 002756
+axes.labelsize: 8.5
+axes.labelcolor: 002756
+axes.edgecolor: 8FA3B8
+axes.linewidth: 0.6
+axes.spines.top: False
+axes.spines.right: False
+axes.grid: True
+axes.grid.axis: y
+axes.axisbelow: True
+grid.color: C8D7E8
+grid.linewidth: 0.5
+# ERNIE first, other models in two greys, then three accents (same order as ernie1-ernie6 in ernie-kit.sty)
+axes.prop_cycle: cycler('color', ['1565DD', '8FA3B8', 'C3CFDB', 'A9570A', '2E8B78', 'EB3545'])
+
+xtick.labelsize: 7.5
+ytick.labelsize: 7.5
+xtick.color: 465D76
+ytick.color: 465D76
+xtick.major.size: 2
+ytick.major.size: 2
+xtick.major.width: 0.6
+ytick.major.width: 0.6
+
+lines.linewidth: 1.4
+lines.markersize: 4
+patch.linewidth: 0
+
+legend.frameon: False
+legend.fontsize: 7.5
+legend.labelcolor: 465D76
+
+figure.figsize: 6.3, 2.6
+figure.dpi: 150
+savefig.dpi: 300
+savefig.bbox: tight
+savefig.pad_inches: 0.02
+savefig.format: pdf
+
+# TrueType (Type 42) fonts: conference checkers reject PDFs with Type 3 fonts
+pdf.fonttype: 42
+ps.fonttype: 42

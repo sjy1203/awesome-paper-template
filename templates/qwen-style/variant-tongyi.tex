@@ -1,0 +1,31 @@
+% Variant: the Tongyi look on qwenstyle.cls: abstract in an outlined box with a coloured label.
+% Option: abstractbox (outlined abstract with a coloured label, the Tongyi look).
+\documentclass[abstractbox]{qwenstyle}
+\usepackage[authoryear, sort&compress, round]{natbib}
+\usepackage{tikz}
+\colorlet{accentcolor}{qsaccent}
+
+\title{Your Model Technical Report}
+\team{Your Team}
+\affiliation{Your Lab}
+\reportdate{2026-12-12}
+\logo{\tikz[baseline=-0.6ex]\node[draw=gray!70, rounded corners=2pt, inner xsep=6pt, inner ysep=3pt,
+  font=\sffamily\bfseries\footnotesize, text=gray]{YOUR LOGO};}
+\addlink{\faGithub}{GitHub}{https://github.com/your-org/your-model}
+\addlink{\faCube}{Model weights}{https://huggingface.co/your-org}
+\addlink{\faGlobe}{Blog}{https://your-org.example.org/blog}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Tongyi-style variant (abstractbox option). This template reproduces the first page of Qwen's technical reports, which are built on a modified
+COLM 2024 conference style: A4 paper, Palatino, a logo at the top left and the release date at the
+top right over a thin grey rule, a centred title and team line, a row of links with icons, and a
+centred Abstract heading over an indented abstract. The class is written from scratch and contains no
+company logo. Use the abstractbox option for the outlined abstract seen in Tongyi's reports.
+\end{abstract}
+\input{content}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

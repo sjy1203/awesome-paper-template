@@ -1,0 +1,40 @@
+% Sample report for kourgeorge/arxiv-style (arxiv.sty, MIT, George Kour), set up as a
+% technical report the way Kimi, Meituan LongCat and Huawei Pangu use it.
+% Compile with pdfLaTeX + BibTeX.
+\documentclass{article}
+\usepackage{arxiv}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\definecolor{reportblue}{rgb}{0.09,0.5,0.99}
+\usepackage[colorlinks=true, allcolors=reportblue]{hyperref}
+\usepackage{url, booktabs, amsfonts, amsmath, microtype, graphicx, tikz}
+\usepackage[numbers, sort&compress]{natbib}
+\colorlet{accentcolor}{reportblue}
+
+% The three lines that turn the preprint style into a report (Kimi's arXiv source does the same):
+\renewcommand{\headeright}{Technical Report}       % running head, default "A Preprint"
+\renewcommand{\undertitle}{Technical Report of Your Model}  % line under the title, default "A Preprint"
+\renewcommand{\shorttitle}{Your Model}              % centred running head (the upstream example sets "arXiv Template")
+
+\newcommand{\logomark}{\tikz[baseline=-0.7ex]\node[fill=black, rounded corners=1.5pt, minimum size=1.1em,
+  inner sep=0pt, text=white, font=\sffamily\bfseries\small]{Y};}
+\title{\logomark\ \ Your Model: A Technical Report Template}
+\author{\textbf{Your Team}}
+\date{}  % no date line
+
+\begin{document}
+\maketitle
+\suppressfloats[t]  % keep floats below the title on page 1
+\begin{abstract}
+This folder uses the open-source arxiv-style by George Kour (MIT licence), which Kimi uses for its
+technical reports with three changes: the running head and the line under the title read
+Technical Report instead of A Preprint, a small logo sits before the title, and links are blue.
+Meituan LongCat and Huawei Pangu use the same style file; LongCat replaces the two thick title
+rules with a logo and a thin rule.
+\end{abstract}
+\input{content}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

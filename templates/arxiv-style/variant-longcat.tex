@@ -1,0 +1,43 @@
+% Variant: the Meituan LongCat look on arxiv-style. LongCat's style file is arxiv.sty with the
+% two thick title rules replaced by a logo and a 1pt rule ("% 左上角图片和横线" in its source).
+\documentclass{article}
+\usepackage{arxiv}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{url, booktabs, amsfonts, amsmath, microtype, graphicx, tikz}
+\usepackage[numbers, sort&compress]{natbib}
+\colorlet{accentcolor}{OliveGreen!80!black}
+\renewcommand{\headeright}{Technical Report}
+\renewcommand{\shorttitle}{Your Model}
+
+% Replace the title block: logo top left and a rule, then the centred title (no "A Preprint" line)
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \vbox{%
+    \noindent\begin{minipage}{0.3\linewidth}
+      \tikz\node[draw=gray!70, rounded corners=2pt, inner xsep=6pt, inner ysep=3pt,
+        font=\sffamily\bfseries\footnotesize, text=gray]{YOUR LOGO};
+    \end{minipage}\par\vskip 4pt
+    \noindent\rule{\linewidth}{1pt}\par\vskip 0.4in
+    \centering{\LARGE\bf \@title\par}\vskip 0.25in
+    \def\And{\end{tabular}\hfil\linebreak[0]\hfil\begin{tabular}[t]{c}\ignorespaces}%
+    \begin{tabular}[t]{c}\bf\rule{\z@}{24\p@}\@author\end{tabular}%
+    \vskip 0.3in minus 0.1in}}
+\makeatother
+
+\title{Your Model Technical Report}
+\author{Your Team \\ \texttt{team@example.org}}
+\date{}
+\begin{document}
+\maketitle
+\suppressfloats[t]
+\begin{abstract}
+LongCat-style variant: the same arxiv-style file, with the two thick rules around the title
+replaced by a logo and a thin rule, as in Meituan LongCat's style file.
+\end{abstract}
+\input{content}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,147 @@
+% Variant: joint authors, ERNIE and a partner institution (\input{authors-collaboration}).
+% \DocumentMetadata{lang=en-US, pdfversion=2.0, pdfstandard=ua-2, testphase=latest} % tagged PDF, see README
+\pdfoutput=1
+% report (default): cover page, contents, back-references. For a research or conference paper use
+% \documentclass[conference]{ernie}. Body text is Times; add the pagella option for Palatino.
+\documentclass{ernie}
+\usepackage{tikz}
+
+\title{ERNIE Research Paper Template: A worked example of sequence batching}
+\ERNIEsetup{
+  date={December 2026},
+  % publication={Accepted at Conference YYYY}, % Replace and enable after confirmation.
+  subject={Preparing a research paper with the ERNIE template},
+  keywords={typesetting, sequence batching, padding}
+}
+% Optional fields for public releases
+% \ERNIEsetup{version={v1},project-url={https://example.org/project},code-url={https://example.org/code}}
+\input{authors-collaboration}
+
+\begin{document}
+\begin{titlepanel}
+\maketitle
+\begin{abstract}
+When sequences of different lengths share a batch, the shorter ones often need padding.
+How much space does a poor pairing waste? We illustrate the calculation with four sequences
+and two ways of pairing them. Matching similar lengths reduces padding from four positions to
+two while preserving all fourteen input tokens. This small example shows how to present
+a figure, a comparison table, an equation and an algorithm in the ERNIE template.
+All counts follow from the four sequences below.
+\end{abstract}
+\end{titlepanel}
+
+\section{A pairing problem}
+Consider four sequences, \(A,B,C,D\), with lengths \(2,5,3,4\). We process two sequences
+at a time and pad each pair to the length of its longer member. A pair with lengths
+\(2\) and \(5\) therefore occupies ten positions, three of which are padding.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+  \foreach \offset/\heading in {0/Input order,8/Length order} {
+    \node[anchor=west,text=Deep,font=\sffamily\bfseries,inner sep=0] at (\offset,0) {\heading};
+  }
+  \foreach \offset/\row/\id/\len/\extent in
+    {0/1/A/2/5,0/2/B/5/5,0/3/C/3/4,0/4/D/4/4,
+     8/1/A/2/3,8/2/C/3/3,8/3/D/4/5,8/4/B/5/5} {
+    \pgfmathsetmacro{\level}{-0.50*\row-0.23*floor((\row-1)/2)-0.12}
+    \node[text=Slate] at (\offset+0.14,\level) {\id};
+    \foreach \pos in {1,...,\extent} {
+      \ifnum\pos>\len \def\cellfill{pcoolL}\def\border{Slate!60}
+      \else \def\cellfill{Accent}\def\border{Accent}\fi
+      \path[draw=\border,fill=\cellfill,rounded corners=1.2pt]
+        (\offset+0.89*\pos-0.34,\level-0.17) rectangle ++(0.78,0.34);
+    }
+  }
+  \foreach \x/\y/\amount in {5.25/-0.87/3,5.25/-2.10/1,13.25/-0.87/1,13.25/-2.10/1} {
+    \node[anchor=west,text=Slate] at (\x,\y) {\(+\amount\)};
+  }
+\end{tikzpicture}
+\caption{Two pairings of the same four sequences. Filled cells are input tokens. Outlined cells and the count beside each pair show the required padding.}
+\label{fig:pairs}
+\end{figure}
+
+\section{Comparing the two orders}
+Figure~\ref{fig:pairs} lets us count the empty positions directly. In Table~\ref{tab:counts},
+the denominator of the padding fraction includes both input tokens and padding.
+The highlighted row has the smaller fraction.
+\begin{table}[H]
+\caption{Position counts for the two orders. Bold values indicate less padding.}
+\label{tab:counts}
+\centering
+\setlength{\tabcolsep}{.0125\linewidth}
+\begin{tabular}{w{l}{.16\linewidth}w{l}{.17\linewidth}*{4}{w{r}{.13\linewidth}}}
+\toprule
+\thd{Order} & \thd{Pairs} & \multicolumn{2}{c}{\thd{Positions}} & \multicolumn{2}{c}{\thd{Padding}}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+ & & \subhead{Input} & \subhead{Total} & \subhead{Count} & \subhead{Fraction}\\
+\midrule
+Input  & \(AB,\;CD\) & 14 & 18 & 4 & 22.2\% \\
+\rowcolor{pcoolL}
+Length & \(AC,\;DB\) & 14 & 16 & \textbf{2} & \textbf{12.5\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Computing the padding fraction}
+Let \(\mathcal{B}\) be a set of nonempty batches. For batch \(b\), let \(n_b\) be its size and
+\(m_b\) its longest sequence length. If sequence \(i\) contains \(\ell_i\) tokens,
+the padding fraction over the full input is
+\begin{equation}
+  \rho = 1-\frac{\sum_{b\in\mathcal{B}}\sum_{i\in b}\ell_i}
+                     {\sum_{b\in\mathcal{B}} n_b m_b}.
+  \label{eq:fraction}
+\end{equation}
+Equation~\eqref{eq:fraction} weights each position equally. Averaging the fractions of
+individual batches would give small and large batches equal weight instead.
+
+\begin{algorithm}[H]
+\caption{Count padding for a given batch order}
+\label{alg:count}
+\small
+\textbf{Input}\quad One or more batches of positive sequence lengths.
+\begin{enumerate}
+  \setlength{\itemsep}{1pt}
+  \item Initialize the input count \(T=0\) and the allocated capacity \(C=0\).
+  \item For each batch \(b\), add \(\sum_{i\in b}\ell_i\) to \(T\) and \(n_b m_b\) to \(C\).
+  \item Return the number of padding positions \(C-T\) and the fraction \((C-T)/C\).
+\end{enumerate}
+\end{algorithm}
+
+\subsection{Interpreting the counts}
+Algorithm~\ref{alg:count} measures the number of positions allocated. Actual training time also
+depends on the implementation. A timing comparison would need to specify how the model
+handles padding and whether the measurement includes the work of sorting the sequences.
+
+\section{Preparing your own manuscript}
+\begin{contributions}
+\item Set the title and publication details in \texttt{main.tex}. The first colon followed by a
+space separates the title from its subtitle. Use \texttt{running-title} for a shorter page header.
+\item Enter names, affiliations and contact addresses in \texttt{authors.tex}.
+For a joint paper, switch the input file to \texttt{authors-collaboration.tex}.
+\item Replace this worked example and its metadata. Remove the manual page break before
+Section~3 if you want the text to flow continuously.
+\end{contributions}
+
+% For a BibTeX bibliography, add your .bib file and enable the two lines below.
+% \bibliographystyle{plainnat}
+% \bibliography{references}
+
+\appendix
+\section{Checking the example}
+\begin{appendixguide}
+  \appentry{app:input}{Input order} &
+  \appentry{app:sorted}{Length order} &
+  \appentry{app:edge}{Equal lengths} \\
+\end{appendixguide}
+\subsection{Input order}\label{app:input}
+The two pairs occupy \(2\cdot5+2\cdot4=18\) positions. Four of them are padding,
+so the fraction is \(4/18\approx22.2\%\).
+\subsection{Length order}\label{app:sorted}
+Sorting gives lengths \(2,3,4,5\). Capacity falls to \(2\cdot3+2\cdot5=16\) positions,
+of which \(2/16=12.5\%\) are padding.
+\subsection{Equal lengths}\label{app:edge}
+If all sequences in each batch have the same length, the numerator and denominator
+in Equation~\eqref{eq:fraction} agree and \(\rho=0\).
+\end{document}

@@ -1,0 +1,21 @@
+% Variant: the DeepSeek look on dmstyle.cls (DeepSeek's deepseek.cls is an edited copy of the
+% DeepMind class): Palatino, centred title, a centred "Abstract" heading, normal-weight abstract,
+% no date. Set this file as the main document in Overleaf to try it.
+\documentclass[11pt, a4paper, logo, copyright, palatino, centertitle, abstractheading]{dmstyle}
+\usepackage[authoryear, sort&compress, round]{natbib}
+\colorlet{accentcolor}{blue!70!black}
+\title{Your Model Technical Report}
+\organization{Your Lab}
+\author{Your Lab \\ \small\texttt{research@example.org}}
+\renewcommand{\today}{}  % DeepSeek's reports print no date
+\begin{abstract}
+DeepSeek-style variant: the same class with the palatino, centertitle and abstractheading options.
+The title and team line are centred, an Abstract heading sits above a normal-weight abstract, and
+captions keep the Figure 1 | form of the DeepMind class.
+\end{abstract}
+\begin{document}
+\maketitle
+\input{content}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

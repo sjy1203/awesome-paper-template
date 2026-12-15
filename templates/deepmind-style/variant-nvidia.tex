@@ -1,0 +1,21 @@
+% Variant: the NVIDIA look on dmstyle.cls (NVIDIA's class says it is "based on Google DeepMind's
+% style file"): Latin Modern, a green title, a normal-weight abstract.
+\documentclass[11pt, a4paper, logo, copyright, lmodern, plainabstract]{dmstyle}
+\usepackage[authoryear, sort&compress, round]{natbib}
+\colorlet{accentcolor}{OliveGreen}
+\titlecolor{OliveGreen}
+\title{Your Model: A Family of Efficient Models}
+\organization{Your Lab}
+\author{Your Lab}
+\renewcommand{\today}{2026-12-12}
+\begin{abstract}
+NVIDIA-style variant: the same class with the lmodern and plainabstract options and
+\texttt{\textbackslash titlecolor\{OliveGreen\}}. Latin Modern replaces Charter, the title turns
+green, and the abstract is set in normal weight.
+\end{abstract}
+\begin{document}
+\maketitle
+\input{content}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,30 @@
+% Sample report for metastyle.cls (Meta-FAIR-style). Compile with pdfLaTeX + BibTeX.
+% Options: logotopleft (logo above the title, the Llama 3 look), outline (ByteDance Seed 2025 look),
+%          serifbold, twocolumn.
+\documentclass{metastyle}
+\usepackage[authoryear, sort&compress, round]{natbib}
+\usepackage{tikz}
+\colorlet{accentcolor}{msaccent}
+
+\title{Your Model: A Technical Report Template}
+\author[1,*]{Your Lab Team}
+\affiliation[1]{Your Lab}
+\contribution[*]{Full author list in the Contributions section}
+\abstract{This template reproduces the first page of Meta's arXiv reports: title, authors,
+abstract and metadata sit in one rounded grey box with the logo in a corner, the title and headings
+are set in a bold sans, the body in Computer Modern, and captions read Figure 1 in bold sans with
+no colon. Meta's logo and its brand typeface are not included; Inter stands in for the sans.
+Use the outline option for the boxed-abstract variant used by ByteDance Seed in 2025.}
+\date{December 12, 2026}
+\correspondence{Your Name at \email{team@example.org}}
+\metadata[Code]{\url{https://github.com/your-org/your-model}}
+\logo{\tikz\node[draw=gray!70, rounded corners=2pt, inner xsep=6pt, inner ysep=3pt,
+  font=\sffamily\bfseries\footnotesize, text=gray]{YOUR LOGO};}
+
+\begin{document}
+\maketitle
+\input{content}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

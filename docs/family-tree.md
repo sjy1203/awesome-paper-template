@@ -63,7 +63,7 @@ the header, A4 geometry, `datetime2`, icon-link macros, the anonymous-author blo
 | Baidu ERNIE | ERNIE 5.0 2602.04705 | 61 | title area is a Meta-style `tcolorbox` panel, macro also named `\mymaketitle`; red and blue band on top |
 | Microsoft AI Frontiers | Phi-4-reasoning-vision 2603.03975 | 12 | `aifrontiers.sty`: 86 of its 90 lines are in Qwen's file (74 from the COLM original, 12 Qwen edits); the separate `aifrontiers.cls` (dated 2025/05/15, v2.0) says `% Fonts similar to Qwen/Palatino look` |
 
-The ERNIE template in this repository (`templates/ernie-style`) is the ERNIE team's own class, with the cover of ERNIE's reports (a two-colour band over a rounded panel); it is not the class file from the ERNIE 5.0 arXiv source above.
+Two ERNIE templates come with this repository: `qwen-style/variant-ernie.tex` reproduces the ERNIE 5.0 report cover (a two-colour band over a rounded panel) on `qwenstyle.cls`, and `templates/ernie-style` is a personal-optimised ERNIE template. Neither is the class file from the ERNIE 5.0 arXiv source above.
 
 ## 4. Open-source preprint templates
 

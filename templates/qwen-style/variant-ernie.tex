@@ -1,0 +1,30 @@
+% Variant: the ERNIE 5.0 report look on qwenstyle.cls: a red and blue band over one pale rounded panel
+% that holds the logo, title, team, abstract and date, on a cover page of its own.
+% Option: titlepanel. Colours: qspanel (panel), qsbandleft and qsbandright (the two halves of the band).
+\documentclass[titlepanel]{qwenstyle}
+\usepackage[authoryear, sort&compress, round]{natbib}
+\usepackage{tikz}
+\colorlet{accentcolor}{qsaccent}
+
+\title{\textit{Your Model} Technical Report}
+\team{Your Team}
+\affiliation{\texttt{team@example.org}}
+\reportdate{Dec 12, 2026}
+\logo{\tikz[baseline=-0.6ex]\node[draw=gray!70, rounded corners=2pt, inner xsep=6pt, inner ysep=3pt,
+  font=\sffamily\bfseries\footnotesize, text=gray]{YOUR LOGO};}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+ERNIE 5.0 variant (titlepanel option). This template reproduces the cover of the ERNIE 5.0 technical
+report: a band in two colours across the top, and a pale rounded panel that holds the logo and title,
+the team, the abstract and the release date. The rest of the first page stays empty and the report
+starts on page 2. The class is written from scratch and contains no company logo; set your own colours
+with \verb|\definecolor{qspanel}|, \verb|qsbandleft| and \verb|qsbandright|.
+\end{abstract}
+\clearpage
+\input{content}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

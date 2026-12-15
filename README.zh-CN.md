@@ -4,7 +4,7 @@
 
 <p align="center">大模型技术报告风格的 LaTeX 模板，可以一键导入 Overleaf；另附一份从 arXiv 源码里查出来的模板族谱：哪家的模板是照着哪家的类文件改的。</p>
 
-<p align="center"><img alt="模板: 5" src="https://img.shields.io/badge/%E6%A8%A1%E6%9D%BF-5-4f7cff?style=flat-square&labelColor=0b1020"> <img alt="变体: 8" src="https://img.shields.io/badge/%E5%8F%98%E4%BD%93-8-4f7cff?style=flat-square&labelColor=0b1020"> <img alt="查过的 arXiv 源码: 50+" src="https://img.shields.io/badge/%E6%9F%A5%E8%BF%87%E7%9A%84%20arXiv%20%E6%BA%90%E7%A0%81-50%2B-4f7cff?style=flat-square&labelColor=0b1020"> <img alt="信息截至: 2026-12-12" src="https://img.shields.io/badge/%E4%BF%A1%E6%81%AF%E6%88%AA%E8%87%B3-2026--12--12-4f7cff?style=flat-square&labelColor=0b1020"> <a href="#模板一览"><img alt="Overleaf: 一键导入" src="https://img.shields.io/badge/Overleaf-%E4%B8%80%E9%94%AE%E5%AF%BC%E5%85%A5-47A141?style=flat-square&labelColor=0b1020&logo=overleaf&logoColor=white"></a> <a href="#许可证"><img alt="许可: MIT | CC BY-SA 4.0" src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-MIT%20%7C%20CC%20BY--SA%204.0-8b5cf6?style=flat-square&labelColor=0b1020"></a> <a href="https://github.com/sjy1203/awesome-paper-template/actions/workflows/build.yml"><img alt="build" src="https://github.com/sjy1203/awesome-paper-template/actions/workflows/build.yml/badge.svg"></a></p>
+<p align="center"><img alt="模板: 5" src="https://img.shields.io/badge/%E6%A8%A1%E6%9D%BF-5-4f7cff?style=flat-square&labelColor=0b1020"> <img alt="变体: 9" src="https://img.shields.io/badge/%E5%8F%98%E4%BD%93-9-4f7cff?style=flat-square&labelColor=0b1020"> <img alt="查过的 arXiv 源码: 50+" src="https://img.shields.io/badge/%E6%9F%A5%E8%BF%87%E7%9A%84%20arXiv%20%E6%BA%90%E7%A0%81-50%2B-4f7cff?style=flat-square&labelColor=0b1020"> <img alt="信息截至: 2026-12-12" src="https://img.shields.io/badge/%E4%BF%A1%E6%81%AF%E6%88%AA%E8%87%B3-2026--12--12-4f7cff?style=flat-square&labelColor=0b1020"> <a href="#模板一览"><img alt="Overleaf: 一键导入" src="https://img.shields.io/badge/Overleaf-%E4%B8%80%E9%94%AE%E5%AF%BC%E5%85%A5-47A141?style=flat-square&labelColor=0b1020&logo=overleaf&logoColor=white"></a> <a href="#许可证"><img alt="许可: MIT | CC BY-SA 4.0" src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-MIT%20%7C%20CC%20BY--SA%204.0-8b5cf6?style=flat-square&labelColor=0b1020"></a> <a href="https://github.com/sjy1203/awesome-paper-template/actions/workflows/build.yml"><img alt="build" src="https://github.com/sjy1203/awesome-paper-template/actions/workflows/build.yml/badge.svg"></a></p>
 
 <p align="center"><b>简体中文</b> · <a href="README.md">English</a></p>
 
@@ -34,8 +34,8 @@ DeepSeek、NVIDIA、MiniMax、小米、快手 KwaiKAT、阶跃和字节 Seed 的
 <tr>
 <td align="center" valign="top"><b><a href="templates/deepmind-style">deepmind-style</a></b><br><sub>DeepMind · DeepSeek · NVIDIA</sub><br><sub>CC BY-SA 4.0</sub><br><br><a href="https://www.overleaf.com/docs?snip_uri=https://github.com/sjy1203/awesome-paper-template/releases/latest/download/deepmind-style.zip&engine=pdflatex"><img alt="在 Overleaf 打开" src="https://img.shields.io/badge/Open%20in-Overleaf-47A141?style=flat-square&labelColor=0b1020&logo=overleaf&logoColor=white"></a><br><sub><a href="https://github.com/sjy1203/awesome-paper-template/releases/latest/download/deepmind-style.zip">zip</a> · <a href="templates/deepmind-style">文件</a></sub></td>
 <td align="center" valign="top"><b><a href="templates/meta-style">meta-style</a></b><br><sub>Meta · Llama 3 · 字节 Seed</sub><br><sub>MIT</sub><br><br><a href="https://www.overleaf.com/docs?snip_uri=https://github.com/sjy1203/awesome-paper-template/releases/latest/download/meta-style.zip&engine=pdflatex"><img alt="在 Overleaf 打开" src="https://img.shields.io/badge/Open%20in-Overleaf-47A141?style=flat-square&labelColor=0b1020&logo=overleaf&logoColor=white"></a><br><sub><a href="https://github.com/sjy1203/awesome-paper-template/releases/latest/download/meta-style.zip">zip</a> · <a href="templates/meta-style">文件</a></sub></td>
-<td align="center" valign="top"><b><a href="templates/qwen-style">qwen-style</a></b><br><sub>Qwen · 通义</sub><br><sub>MIT</sub><br><br><a href="https://www.overleaf.com/docs?snip_uri=https://github.com/sjy1203/awesome-paper-template/releases/latest/download/qwen-style.zip&engine=pdflatex"><img alt="在 Overleaf 打开" src="https://img.shields.io/badge/Open%20in-Overleaf-47A141?style=flat-square&labelColor=0b1020&logo=overleaf&logoColor=white"></a><br><sub><a href="https://github.com/sjy1203/awesome-paper-template/releases/latest/download/qwen-style.zip">zip</a> · <a href="templates/qwen-style">文件</a></sub></td>
-<td align="center" valign="top"><b><a href="templates/ernie-style">ernie-style</a></b><br><sub>ERNIE · 技术报告 · 会议论文</sub><br><sub>MIT</sub><br><br><a href="https://www.overleaf.com/docs?snip_uri=https://github.com/sjy1203/awesome-paper-template/releases/latest/download/ernie-style.zip&engine=pdflatex"><img alt="在 Overleaf 打开" src="https://img.shields.io/badge/Open%20in-Overleaf-47A141?style=flat-square&labelColor=0b1020&logo=overleaf&logoColor=white"></a><br><sub><a href="https://github.com/sjy1203/awesome-paper-template/releases/latest/download/ernie-style.zip">zip</a> · <a href="templates/ernie-style">文件</a></sub></td>
+<td align="center" valign="top"><b><a href="templates/qwen-style">qwen-style</a></b><br><sub>Qwen · 通义 · ERNIE 5.0</sub><br><sub>MIT</sub><br><br><a href="https://www.overleaf.com/docs?snip_uri=https://github.com/sjy1203/awesome-paper-template/releases/latest/download/qwen-style.zip&engine=pdflatex"><img alt="在 Overleaf 打开" src="https://img.shields.io/badge/Open%20in-Overleaf-47A141?style=flat-square&labelColor=0b1020&logo=overleaf&logoColor=white"></a><br><sub><a href="https://github.com/sjy1203/awesome-paper-template/releases/latest/download/qwen-style.zip">zip</a> · <a href="templates/qwen-style">文件</a></sub></td>
+<td align="center" valign="top"><b><a href="templates/ernie-style">ernie-style</a></b><br><sub>ERNIE 个人优化版 · 技术报告 · 会议论文</sub><br><sub>MIT</sub><br><br><a href="https://www.overleaf.com/docs?snip_uri=https://github.com/sjy1203/awesome-paper-template/releases/latest/download/ernie-style.zip&engine=pdflatex"><img alt="在 Overleaf 打开" src="https://img.shields.io/badge/Open%20in-Overleaf-47A141?style=flat-square&labelColor=0b1020&logo=overleaf&logoColor=white"></a><br><sub><a href="https://github.com/sjy1203/awesome-paper-template/releases/latest/download/ernie-style.zip">zip</a> · <a href="templates/ernie-style">文件</a></sub></td>
 <td align="center" valign="top"><b><a href="templates/arxiv-style">arxiv-style</a></b><br><sub>Kimi · 美团 LongCat</sub><br><sub>MIT</sub><br><br><a href="https://www.overleaf.com/docs?snip_uri=https://github.com/sjy1203/awesome-paper-template/releases/latest/download/arxiv-style.zip&engine=pdflatex"><img alt="在 Overleaf 打开" src="https://img.shields.io/badge/Open%20in-Overleaf-47A141?style=flat-square&labelColor=0b1020&logo=overleaf&logoColor=white"></a><br><sub><a href="https://github.com/sjy1203/awesome-paper-template/releases/latest/download/arxiv-style.zip">zip</a> · <a href="templates/arxiv-style">文件</a></sub></td>
 </tr>
 </table>
@@ -51,6 +51,7 @@ DeepSeek、NVIDIA、MiniMax、小米、快手 KwaiKAT、阶跃和字节 Seed 的
 | <img src="gallery/meta-style--llama3.png" alt="Llama 3 变体首页" width="84"> | **Llama 3**<br><sub>属于 meta-style</sub> | `variant-llama3.tex`：选项 `logotopleft`（logo 放在标题上方） |
 | <img src="gallery/meta-style--seed.png" alt="字节 Seed（2025） 变体首页" width="84"> | **字节 Seed（2025）**<br><sub>属于 meta-style</sub> | `variant-seed.tex`：选项 `outline`：标题夹在两条线中间，摘要放进描边框 |
 | <img src="gallery/qwen-style--tongyi.png" alt="通义 变体首页" width="84"> | **通义**<br><sub>属于 qwen-style</sub> | `variant-tongyi.tex`：选项 `abstractbox` |
+| <img src="gallery/qwen-style--ernie.png" alt="ERNIE 5.0 变体首页" width="84"> | **ERNIE 5.0**<br><sub>属于 qwen-style</sub> | `variant-ernie.tex`：选项 `titlepanel`：顶上一条红蓝色带，下面一个浅色圆角框装下 logo、标题、团队、摘要和日期，正文从第 2 页开始 |
 | <img src="gallery/ernie-style--conference.png" alt="ERNIE 会议论文 变体首页" width="84"> | **ERNIE 会议论文**<br><sub>属于 ernie-style</sub> | `variant-conference.tex`：选项 `conference`：研究论文，正文从第 1 页开始，没有目录和引用页码 |
 | <img src="gallery/ernie-style--collaboration.png" alt="ERNIE 联合署名 变体首页" width="84"> | **ERNIE 联合署名**<br><sub>属于 ernie-style</sub> | `variant-collaboration.tex`：`\input{authors-collaboration}`，ERNIE 和合作机构两行署名、机构编号 |
 | <img src="gallery/arxiv-style--longcat.png" alt="美团 LongCat 变体首页" width="84"> | **美团 LongCat**<br><sub>属于 arxiv-style</sub> | `variant-longcat.tex`：标题上下的粗线换成 logo 加一条细线 |
@@ -75,6 +76,7 @@ DeepSeek、NVIDIA、MiniMax、小米、快手 KwaiKAT、阶跃和字节 Seed 的
 | 快手 Keye | `qwen-style`<br>`main.tex` | 换 logo；日期写成英文月份，`\reportdate{June 10, 2026}` |
 | 小红书 dots.llm1 | `qwen-style`<br>`main.tex` | 换 logo；模型名用加粗等宽字，`\title{\texttt{\textbf{dots.llm1}} Technical Report}` |
 | 微软 AI Frontiers | `qwen-style`<br>`variant-tongyi.tex` | 浅蓝色摘要框：`\colorlet{qsboxbg}{blue!6}`、`\colorlet{qsaccent}{blue!40}`；US Letter 纸张，`\geometry{letterpaper}` |
+| 百度文心 ERNIE 5.0 | `qwen-style`<br>`variant-ernie.tex` | ERNIE 5.0 报告的封面版式；换成自己的 logo 和颜色（`qspanel`、`qsbandleft`、`qsbandright`）；完整个人优化版见 `ernie-style` |
 | 华为盘古（2025） | `arxiv-style`<br>`main.tex` | `\renewcommand{\headeright}{Technical Report}`，logo 放进 `\lhead{...}`，`\maketitle` 后加 `\thispagestyle{fancy}`；去掉标题上下的粗线：在 `\makeatletter` 里 `\renewcommand\@toptitlebar{}`、`\renewcommand\@bottomtitlebar{}` |
 | 智谱 GLM、Mistral、腾讯混元（2024）、零一万物 | NeurIPS 官方样式加 `[preprint]` | 不在本仓库里；Mistral 在标题下面加了一张横幅图 |
 | Hugging Face SmolLM2 | ICML 官方样式 | ICML 2026 自带 `preprint` 选项；SmolLM2 是在 2025 版里自己加了 `arxiv` 选项 |
@@ -84,7 +86,7 @@ DeepSeek、NVIDIA、MiniMax、小米、快手 KwaiKAT、阶跃和字节 Seed 的
 
 ## 这个仓库提供什么
 
-- 大厂在 arXiv 上常用的五种版式和八个变体，整理成干净的类文件：不含公司 logo，不用品牌字体。
+- 大厂在 arXiv 上常用的五种版式和九个变体，整理成干净的类文件：不含公司 logo，不用品牌字体。
 - 每个文件都写明来源和许可，署名信息汇总在 [NOTICE.md](NOTICE.md)。
 - 只用 pdfLaTeX 和 TeX Live 自带的字体，同一份源码在 Overleaf、本地和 arXiv 上都能编译。
 - 前四个模板的正文都放在 `content.tex`，换一种样式只改导言区，各家的零件也可以混着用。
@@ -114,13 +116,15 @@ latexmk -pdf main.tex
 
 | 想改的 | deepmind-style | meta-style | qwen-style | arxiv-style |
 |---|---|---|---|---|
-| logo | `\logofile{logo.pdf}`，加类选项 `logo` | `\logo{\includegraphics[width=1.6cm]{logo.pdf}}` | `\logo{\includegraphics[height=20pt]{logo.pdf}}` | 写进 `\title{...}` |
-| 单位 | `\organization{...}`、`\orgaddress{...}` | `\affiliation[1]{...}` | `\team{...}`、`\affiliation{...}` | `\author{...}` |
-| 日期 | `\renewcommand{\today}{2026-12-12}` | `\date{December 12, 2026}` | `\reportdate{2026-12-12}` | `\date{...}` |
-| 颜色 | `\titlecolor{...}`、hyperref | `msaccent`、`msbg`、`msfg`、`msboxbg` | `qsaccent`、`qslink`、`qsgray`、`qsboxbg` | `\definecolor` 加 hyperref |
-| 链接、通讯作者 | `\correspondingauthor{...}`、`\paperurl{...}` | `\correspondence{...}`、`\metadata[Code]{...}` | `\addlink{\faGithub}{GitHub}{url}` | 写在摘要里 |
+| logo | `\logofile{...}`，加类选项 `logo` | `\logo{...}` | `\logo{...}` | 写进 `\title{...}` |
+| 单位 | `\organization`、`\orgaddress` | `\affiliation[1]` | `\team`、`\affiliation` | `\author{...}` |
+| 日期 | `\renewcommand{\today}{...}` | `\date{...}` | `\reportdate{...}` | `\date{...}` |
+| 颜色 | `\titlecolor{...}` | `msaccent`、`msbg`、`msfg`、`msboxbg` | `qsaccent`、`qsboxbg`、`qspanel`、`qsbandleft`、`qsbandright` | `\definecolor` |
+| 链接、通讯作者 | `\correspondingauthor`、`\paperurl` | `\correspondence`、`\metadata[Code]` | `\addlink` | 写在摘要里 |
 
-`ernie-style` 是一套单独的类文件，有 `report` 和 `conference` 两种文档类型（见它的 [README](templates/ernie-style/README.md)）：
+每个模板文件夹的 README 里有完整的命令和选项；qwen-style 还有链接颜色 `qslink`、`qsgray`。
+
+`ernie-style`（个人优化版）是一套单独的类文件，有 `report` 和 `conference` 两种文档类型（见它的 [README](templates/ernie-style/README.md)）：
 
 | 想改的 | ernie-style |
 |---|---|

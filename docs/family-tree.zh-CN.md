@@ -57,7 +57,7 @@ COLM 是语言模型方向的学术会议（Conference on Language Modeling）�
 | 百度文心 | ERNIE 5.0 2602.04705 | 61 | 标题区是 Meta 式的 `tcolorbox` 圆角框，宏名同样叫 `\mymaketitle`；顶上加了红蓝色带 |
 | 微软 AI Frontiers | Phi-4-reasoning-vision 2603.03975 | 12 | `aifrontiers.sty` 的 90 行里 86 行在 Qwen 的文件里（74 行来自 COLM 原版，12 行是 Qwen 的改动）；另写的 `aifrontiers.cls`（文件里写的是 2025/05/15 的 v2.0）注释写着 `% Fonts similar to Qwen/Palatino look` |
 
-本仓库的 ERNIE 模板（`templates/ernie-style`）是 ERNIE 团队自己的类文件，首页是 ERNIE 报告的封面样式（色带加圆角面板）；它不是上面 ERNIE 5.0 arXiv 源码里的那份类文件。
+本仓库带两个 ERNIE 模板：`qwen-style/variant-ernie.tex` 在 `qwenstyle.cls` 上复刻了 ERNIE 5.0 报告的封面（色带加圆角面板），`templates/ernie-style` 是个人优化版的 ERNIE 模板。两者都不是上面 ERNIE 5.0 arXiv 源码里的那份类文件。
 
 ## 4. 开源预印本模板
 

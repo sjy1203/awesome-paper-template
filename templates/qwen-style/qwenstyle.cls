@@ -7,13 +7,18 @@
 % title and team line, a row of icon links, and a centred "Abstract" heading.
 %
 % Options: abstractbox  (abstract in an outlined box with a coloured label, the Tongyi look)
+%          titlepanel   (a two-colour band over one pale rounded panel that holds the logo, title, team,
+%                        abstract and date, with no page header on page 1: the ERNIE 5.0 report cover look)
 % Commands: \logo{...} \team{...} \affiliation{...} \reportdate{2026-12-12}
 %           \addlink{\faGithub}{GitHub}{https://github.com/...}
-% Colours:  qsgray, qslink, qsaccent, qsboxbg (fill of the abstractbox box)
+% Colours:  qsgray, qslink, qsaccent, qsboxbg (fill of the abstractbox box),
+%           qspanel, qsbandleft, qsbandright (titlepanel)
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{qwenstyle}[2026/12/15 v1.2 awesome-paper-template]
+\ProvidesClass{qwenstyle}[2026/12/15 v1.3 awesome-paper-template]
 \newif\ifqs@abstractbox
 \DeclareOption{abstractbox}{\qs@abstractboxtrue}
+\newif\ifqs@titlepanel
+\DeclareOption{titlepanel}{\qs@titlepaneltrue}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
 \ProcessOptions\relax
 \LoadClass{article}
@@ -37,6 +42,9 @@
 \definecolor{qslink}{rgb}{0, 0, 0.5}
 \definecolor{qsaccent}{HTML}{6630E3}
 \colorlet{qsboxbg}{white}
+\definecolor{qspanel}{HTML}{F0F5FC}
+\colorlet{qsbandleft}{Red}
+\colorlet{qsbandright}{RoyalBlue}
 \RequirePackage[colorlinks=true, citecolor=qslink, linkcolor=qslink, urlcolor=qslink]{hyperref}
 \captionsetup{labelfont=bf, labelsep=colon, font=small}
 
@@ -65,7 +73,36 @@
 \fancypagestyle{qsplain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
 \pagestyle{qsplain}
 
-\renewcommand{\maketitle}{%
+% titlepanel: \maketitle draws the band and the top of the panel; the abstract environment draws the rest
+% of the panel and the date, so the two halves read as one box.
+\newcommand\qs@band{%
+  \noindent\begin{tikzpicture}
+    \fill[qsbandleft, rounded corners=2pt] (0,0) rectangle (0.5\linewidth,4.5pt);
+    \fill[qsbandleft] (0.25\linewidth,0) rectangle (0.5\linewidth,4.5pt);
+    \fill[qsbandright, rounded corners=2pt] (0.5\linewidth,0) rectangle (\linewidth,4.5pt);
+    \fill[qsbandright] (0.5\linewidth,0) rectangle (0.75\linewidth,4.5pt);
+  \end{tikzpicture}\par}
+\newtcolorbox{qs@paneltop}{enhanced, colback=qspanel, frame hidden, boxrule=0pt, arc=6pt, sharp corners=south,
+  left=12mm, right=12mm, top=14mm, bottom=3mm, before skip=4pt, after skip=0pt}
+\newtcolorbox{qs@panelbottom}{enhanced, colback=qspanel, frame hidden, boxrule=0pt, arc=6pt, sharp corners=north,
+  left=12mm, right=12mm, top=5mm, bottom=11mm, before skip=0pt, after skip=1.5em}
+\newcommand\qs@paneltitle{%
+  \thispagestyle{qsplain}%
+  \qs@band
+  \begin{qs@paneltop}
+    {\LARGE\bfseries \ifx\qs@logo\@empty\else\qs@logo\hspace{0.6em}\fi\@title\par}
+    \vskip 1.8em
+    {\large\bfseries \qs@team\par}
+    \ifx\qs@affil\@empty\else\vskip 0.2em{\qs@affil\par}\fi
+    \ifx\qs@links\@empty\else
+      \vskip 0.8em
+      {\small\begin{tabular}{@{}c@{\hspace{0.5em}}l@{\hspace{0.8em}}l@{}}\qs@links\end{tabular}\par}%
+    \fi
+  \end{qs@paneltop}\nointerlineskip
+  \suppressfloats[t]}
+
+\renewcommand{\maketitle}{\ifqs@titlepanel\qs@paneltitle\else\qs@plaintitle\fi}
+\newcommand{\qs@plaintitle}{%
   \thispagestyle{qsfirst}%
   \begin{center}
     {\LARGE\bfseries \@title\par}
@@ -82,10 +119,13 @@
 \newtcolorbox{qs@absbox}{enhanced, colback=qsboxbg, colframe=qsaccent, boxrule=0.6pt, arc=3mm,
   left=4mm, right=4mm, top=3mm, bottom=3mm, before skip=0.4em, after skip=1em}
 \renewenvironment{abstract}{%
-  \ifqs@abstractbox
+  \ifqs@titlepanel
+    \begin{qs@panelbottom}{\large\bfseries Abstract\par}\vskip 0.5em\noindent\ignorespaces
+  \else\ifqs@abstractbox
     \begin{qs@absbox}{\color{qsaccent}\bfseries\large Abstract\par}\vskip 0.5em\noindent\ignorespaces
   \else
     \begin{center}{\large\bfseries Abstract}\end{center}\vspace{-0.6em}%
     \begin{list}{}{\setlength{\leftmargin}{2.5em}\setlength{\rightmargin}{2.5em}}\item\relax\ignorespaces
-  \fi}{%
-  \ifqs@abstractbox\end{qs@absbox}\else\end{list}\vskip 0.8em\fi}
+  \fi\fi}{%
+  \ifqs@titlepanel\par\vskip 1.2em{\bfseries\qs@date\par}\end{qs@panelbottom}%
+  \else\ifqs@abstractbox\end{qs@absbox}\else\end{list}\vskip 0.8em\fi\fi}

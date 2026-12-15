@@ -10,10 +10,11 @@
 </tr>
 </table>
 
-`ernie.cls`: ERNIE technical reports and research papers, A4 single column, 11 pt.
+`ernie.cls` (personal edition): ERNIE technical reports and research papers, A4 single column, 11 pt.
+This is a personal optimisation of the ERNIE template; for the plain ERNIE 5.0 report cover see `variant-ernie.tex` in `qwen-style`.
 Two document types: `report` (default: cover page, contents page, back-references) and `conference` (text starts on page 1, no contents page). Times body text (option `pagella` for Palatino). Colours, table marks, plot styles and contributor lists are in `ernie-kit.sty`, which also works inside ACL, ICLR and other conference templates. Licence: MIT. No ERNIE logo is included: put your own logo at `logos/ernie.pdf` (or `.png`), otherwise a `YOUR LOGO` box is shown.
 
-`ernie.cls`：ERNIE 技术报告和研究论文的模板，A4 单栏、11 pt 正文。`report` 类型（默认）有封面、目录和引用页码，`conference` 类型从第 1 页直接开始。配色、表格标记、作图样式和贡献者名单在 `ernie-kit.sty`，后者也能在 ACL、ICLR 等会议模板里使用。许可：MIT。仓库不含 ERNIE 标识：把标识放成 `logos/ernie.pdf`（或 `.png`）就会显示，没有时显示 YOUR LOGO 占位框。
+`ernie.cls`（个人优化版）：ERNIE 技术报告和研究论文的模板，A4 单栏、11 pt 正文。本模板是在 ERNIE 模板基础上的个人优化版；只需要 ERNIE 5.0 报告的封面版式时，见 `qwen-style` 的 `variant-ernie.tex`。`report` 类型（默认）有封面、目录和引用页码，`conference` 类型从第 1 页直接开始。配色、表格标记、作图样式和贡献者名单在 `ernie-kit.sty`，后者也能在 ACL、ICLR 等会议模板里使用。许可：MIT。仓库不含 ERNIE 标识：把标识放成 `logos/ernie.pdf`（或 `.png`）就会显示，没有时显示 YOUR LOGO 占位框。
 
 ## 使用指南
 

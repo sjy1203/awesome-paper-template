@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FILES = ["ernie.cls", "ernie-kit.sty", "ernie.mplstyle", "main.tex", "manual.tex", "variant-conference.tex",
-         "variant-collaboration.tex", "authors.tex", "authors-collaboration.tex"]
+         "authors.tex", "authors-collaboration.tex"]
 TITLE = "\\title{ERNIE Research Paper Template: A worked example of sequence batching}"
 
 

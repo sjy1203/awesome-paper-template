@@ -6,19 +6,18 @@
 <tr>
 <td align="center"><img src="../../gallery/ernie-style.png" alt="main.tex, first page" width="200"><br><sub><code>main.tex</code></sub></td>
 <td align="center"><img src="../../gallery/ernie-style--conference.png" alt="variant-conference.tex, first page" width="200"><br><sub><code>variant-conference.tex</code></sub></td>
-<td align="center"><img src="../../gallery/ernie-style--collaboration.png" alt="variant-collaboration.tex, first page" width="200"><br><sub><code>variant-collaboration.tex</code></sub></td>
 </tr>
 </table>
 
-`ernie.cls` (personal edition): ERNIE technical reports and research papers, A4 single column, 11 pt.
+`ernie.cls` (personal edition, 2026-12-15): ERNIE technical reports and research papers, A4 single column, 11 pt.
 This is a personal optimisation of the ERNIE template; for the plain ERNIE 5.0 report cover see `variant-ernie.tex` in `qwen-style`.
 Two document types: `report` (default: cover page, contents page, back-references) and `conference` (text starts on page 1, no contents page). Times body text (option `pagella` for Palatino). Colours, table marks, plot styles and contributor lists are in `ernie-kit.sty`, which also works inside ACL, ICLR and other conference templates. Licence: MIT. No ERNIE logo is included: put your own logo at `logos/ernie.pdf` (or `.png`), otherwise a `YOUR LOGO` box is shown.
 
-`ernie.cls`（个人优化版）：ERNIE 技术报告和研究论文的模板，A4 单栏、11 pt 正文。本模板是在 ERNIE 模板基础上的个人优化版；只需要 ERNIE 5.0 报告的封面版式时，见 `qwen-style` 的 `variant-ernie.tex`。`report` 类型（默认）有封面、目录和引用页码，`conference` 类型从第 1 页直接开始。配色、表格标记、作图样式和贡献者名单在 `ernie-kit.sty`，后者也能在 ACL、ICLR 等会议模板里使用。许可：MIT。仓库不含 ERNIE 标识：把标识放成 `logos/ernie.pdf`（或 `.png`）就会显示，没有时显示 YOUR LOGO 占位框。
+`ernie.cls`（个人优化版，2026-12-15）：ERNIE 技术报告和研究论文的模板，A4 单栏、11 pt 正文。本模板是在 ERNIE 模板基础上的个人优化版；只需要 ERNIE 5.0 报告的封面版式时，见 `qwen-style` 的 `variant-ernie.tex`。`report` 类型（默认）有封面、目录和引用页码，`conference` 类型从第 1 页直接开始。配色、表格标记、作图样式和贡献者名单在 `ernie-kit.sty`，后者也能在 ACL、ICLR 等会议模板里使用。许可：MIT。仓库不含 ERNIE 标识：把标识放成 `logos/ernie.pdf`（或 `.png`）就会显示，没有时显示 YOUR LOGO 占位框。
 
 ## 使用指南
 
-本模板用于英文技术报告和研究论文，A4 单栏、11 pt 正文。示例 `main.tex` 用四条序列演示图表、公式、算法和附录的排版方式，所有数字均由示例直接算出。`manual.tex` 是样式手册，每页演示一个组件，编译时把它设为主文件即可。`variant-conference.tex` 是会议论文类型（`conference`）的示例，`variant-collaboration.tex` 是联合署名的示例。
+本模板用于英文技术报告和研究论文，A4 单栏、11 pt 正文。示例 `main.tex` 用四条序列演示图表、公式、算法和附录的排版方式，所有数字均由示例直接算出。`manual.tex` 是样式手册，每页演示一个组件，编译时把它设为主文件即可。`variant-conference.tex` 是会议论文类型（`conference`）的示例。
 
 ## 从示例开始
 

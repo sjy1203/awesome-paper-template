@@ -1,0 +1,97 @@
+% \DocumentMetadata{lang=en-US, pdfversion=2.0, pdfstandard=ua-2, testphase=latest}
+\pdfoutput=1
+\documentclass[report]{ernie}
+\title{ERNIE 5.0 Technical Report: Language benchmarks across five models}
+\author{ERNIE Team, Baidu} % Replace this line with \input{authors} for individual bylines.
+\ERNIEsetup{
+  version={Template example}, date={4 February 2026},
+  subject={A worked comparison of seven language benchmarks},
+  keywords={ERNIE 5.0, model evaluation, language benchmarks}
+}
+
+% Each row gives a task, the ERNIE score, and four peer scores in this order:
+% DeepSeek V3.2-Thinking, Gemini 2.5 Pro, GPT-5 (High), Gemini 3 Pro.
+\newcommand{\results}[1]{%
+  #1{SimpleQA}{74.01}{28.02,54.00,51.30,69.33}%
+  #1{HLE}{25.81}{25.10,21.60,24.80,37.50}%
+  #1{GPQA-Diamond}{86.36}{82.40,86.40,85.70,91.90}%
+  #1{LiveCodeBench v6}{76.21}{81.06,72.90,81.70,86.34}%
+  #1{ZebraLogic}{96.50}{97.60,92.90,98.80,95.50}%
+  #1{IFEval}{93.35}{91.87,89.50,94.10,92.24}%
+  #1{ACEBench-en}{87.70}{81.40,80.90,79.30,80.90}%
+}
+\newcommand{\sourcetable}{\href{https://arxiv.org/pdf/2602.04705v1\#page=19}{Table~2 of the ERNIE~5.0 Technical Report}}
+% Omit this command to keep the cover free of benchmark results.
+\ERNIEcoverbenchmarks{ERNIE 5.0}{\results{\ERNIEbenchmark}}{%
+  Ranks cover the five models in \sourcetable.
+  The gap is ERNIE~5.0's score minus
+  the highest peer score on each benchmark.}
+
+% The body table reads the same scores as the cover chart.
+\ExplSyntaxOn
+\newcommand{\scoreRow}[3]{#1 & \clist_use:nn {#3}{&} & \textcolor{Accent}{\textbf{#2}} \\}
+\ExplSyntaxOff
+
+\begin{document}
+\begin{titlepanel}
+\maketitle
+\begin{abstract}
+We compare ERNIE 5.0 with four other post-trained models on seven language benchmarks,
+one from each category in the original evaluation. ERNIE 5.0 ranks first on SimpleQA and
+ACEBench-en, leading the next model by 4.68 and 6.30 points, respectively. It ranks
+second on both IFEval and Humanity's Last Exam (HLE). The gap to the leader is just
+0.75 points on IFEval but reaches 11.69 points on HLE. On GPQA-Diamond,
+only 0.04 points separate ERNIE 5.0 in third place from the runner-up.
+\end{abstract}
+\end{titlepanel}
+
+\section{Models and benchmarks}
+We compare ERNIE~5.0 with DeepSeek V3.2-Thinking, Gemini 2.5 Pro, GPT-5 (High)
+and Gemini 3 Pro. SimpleQA tests factual knowledge, HLE covers a broad range of
+academic subjects, and GPQA-Diamond tests scientific reasoning. LiveCodeBench~v6 and
+ZebraLogic test programming and logical reasoning, respectively. IFEval measures how
+well models follow instructions, while ACEBench-en evaluates tool use in English.
+
+\begin{table}[H]
+\caption{Scores for five post-trained models, drawn from \sourcetable.
+Higher scores are better within each row.}
+\label{tab:scores}
+\centering
+\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\thd{Benchmark} & \thd{DeepSeek V3.2} & \thd{Gemini} & \thd{GPT-5} & \thd{Gemini} & \thd{ERNIE}\\
+ & \subhead{Thinking} & \subhead{2.5 Pro} & \subhead{(High)} & \subhead{3 Pro} & \subhead{5.0}\\
+\midrule
+\results{\scoreRow}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\section{Ranks and score gaps}
+For each benchmark, let \(s\) be the ERNIE~5.0 score and let \(p_1,\ldots,p_4\)
+be the other four scores in Table~\ref{tab:scores}. The rank counts how many models
+scored strictly higher and adds one. The gap compares ERNIE~5.0 with its strongest
+competitor on that benchmark.
+\begin{equation}
+  \mathrm{Rank}=1+\bigl|\{i:p_i>s\}\bigr|,
+  \qquad
+  \mathrm{Gap}=s-\max_i p_i .
+  \label{eq:gap}
+\end{equation}
+Tied models share a rank. A positive gap means ERNIE~5.0 leads the field. On
+SimpleQA, for example, the strongest peer is Gemini 3 Pro at 69.33, so the gap is
+\(74.01-69.33=+4.68\) points.
+
+\section{Interpreting the results}
+\paragraph{Distance to the next model.}
+On GPQA-Diamond, two models outscore ERNIE~5.0. The gap to the leader is 5.54 points,
+but the gap to second place is only \(86.40-86.36=0.04\) points. The published scores
+alone do not establish whether such a small difference would persist across runs.
+
+\paragraph{Scope of the comparison.}
+The ranks apply to these five model versions and the evaluation settings reported on
+4 February 2026. Each benchmark measures a different capability, so we report the
+results separately and do not average ranks across tasks.
+\end{document}

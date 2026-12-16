@@ -29,19 +29,19 @@ spells it correctly; the copies still don't.
 <td align="center" valign="top" width="20%"><a href="templates/deepmind-style"><img src="gallery/deepmind-style.png" alt="deepmind-style, first page" width="200"></a></td>
 <td align="center" valign="top" width="20%"><a href="templates/meta-style"><img src="gallery/meta-style.png" alt="meta-style, first page" width="200"></a></td>
 <td align="center" valign="top" width="20%"><a href="templates/qwen-style"><img src="gallery/qwen-style.png" alt="qwen-style, first page" width="200"></a></td>
-<td align="center" valign="top" width="20%"><a href="templates/ernie-style"><img src="gallery/ernie-style--conference.png" alt="ernie-style, conference paper first page" width="200"></a></td>
+<td align="center" valign="top" width="20%"><a href="templates/ernie-style"><img src="gallery/ernie-style.png" alt="ernie-style, first page" width="200"></a></td>
 <td align="center" valign="top" width="20%"><a href="templates/arxiv-style"><img src="gallery/arxiv-style.png" alt="arxiv-style, first page" width="200"></a></td>
 </tr>
 <tr>
 <td align="center" valign="top"><b><a href="templates/deepmind-style">deepmind-style</a></b><br><sub>DeepMind · DeepSeek · NVIDIA</sub><br><sub>CC BY-SA 4.0</sub><br><br><a href="https://www.overleaf.com/docs?snip_uri=https://github.com/sjy1203/awesome-paper-template/releases/latest/download/deepmind-style.zip&engine=pdflatex"><img alt="Open in Overleaf" src="https://img.shields.io/badge/Open%20in-Overleaf-47A141?style=flat-square&labelColor=0b1020&logo=overleaf&logoColor=white"></a><br><sub><a href="https://github.com/sjy1203/awesome-paper-template/releases/latest/download/deepmind-style.zip">zip</a> · <a href="templates/deepmind-style">files</a></sub></td>
 <td align="center" valign="top"><b><a href="templates/meta-style">meta-style</a></b><br><sub>Meta · Llama 3 · Seed</sub><br><sub>MIT</sub><br><br><a href="https://www.overleaf.com/docs?snip_uri=https://github.com/sjy1203/awesome-paper-template/releases/latest/download/meta-style.zip&engine=pdflatex"><img alt="Open in Overleaf" src="https://img.shields.io/badge/Open%20in-Overleaf-47A141?style=flat-square&labelColor=0b1020&logo=overleaf&logoColor=white"></a><br><sub><a href="https://github.com/sjy1203/awesome-paper-template/releases/latest/download/meta-style.zip">zip</a> · <a href="templates/meta-style">files</a></sub></td>
 <td align="center" valign="top"><b><a href="templates/qwen-style">qwen-style</a></b><br><sub>Qwen · Tongyi · ERNIE 5.0</sub><br><sub>MIT</sub><br><br><a href="https://www.overleaf.com/docs?snip_uri=https://github.com/sjy1203/awesome-paper-template/releases/latest/download/qwen-style.zip&engine=pdflatex"><img alt="Open in Overleaf" src="https://img.shields.io/badge/Open%20in-Overleaf-47A141?style=flat-square&labelColor=0b1020&logo=overleaf&logoColor=white"></a><br><sub><a href="https://github.com/sjy1203/awesome-paper-template/releases/latest/download/qwen-style.zip">zip</a> · <a href="templates/qwen-style">files</a></sub></td>
-<td align="center" valign="top"><b><a href="templates/ernie-style">ernie-style</a></b><br><sub>ERNIE personal edition · 2026-12-15 · report · conference</sub><br><sub>MIT</sub><br><br><a href="https://www.overleaf.com/docs?snip_uri=https://github.com/sjy1203/awesome-paper-template/releases/latest/download/ernie-style.zip&engine=pdflatex"><img alt="Open in Overleaf" src="https://img.shields.io/badge/Open%20in-Overleaf-47A141?style=flat-square&labelColor=0b1020&logo=overleaf&logoColor=white"></a><br><sub><a href="https://github.com/sjy1203/awesome-paper-template/releases/latest/download/ernie-style.zip">zip</a> · <a href="templates/ernie-style">files</a></sub></td>
+<td align="center" valign="top"><b><a href="templates/ernie-style">ernie-style</a></b><br><sub>ERNIE personal edition · 2026-12-16 · report · conference</sub><br><sub>MIT</sub><br><br><a href="https://www.overleaf.com/docs?snip_uri=https://github.com/sjy1203/awesome-paper-template/releases/latest/download/ernie-style.zip&engine=pdflatex"><img alt="Open in Overleaf" src="https://img.shields.io/badge/Open%20in-Overleaf-47A141?style=flat-square&labelColor=0b1020&logo=overleaf&logoColor=white"></a><br><sub><a href="https://github.com/sjy1203/awesome-paper-template/releases/latest/download/ernie-style.zip">zip</a> · <a href="templates/ernie-style">files</a></sub></td>
 <td align="center" valign="top"><b><a href="templates/arxiv-style">arxiv-style</a></b><br><sub>Kimi · LongCat</sub><br><sub>MIT</sub><br><br><a href="https://www.overleaf.com/docs?snip_uri=https://github.com/sjy1203/awesome-paper-template/releases/latest/download/arxiv-style.zip&engine=pdflatex"><img alt="Open in Overleaf" src="https://img.shields.io/badge/Open%20in-Overleaf-47A141?style=flat-square&labelColor=0b1020&logo=overleaf&logoColor=white"></a><br><sub><a href="https://github.com/sjy1203/awesome-paper-template/releases/latest/download/arxiv-style.zip">zip</a> · <a href="templates/arxiv-style">files</a></sub></td>
 </tr>
 </table>
 
-<sub>Each folder has <code>main.tex</code>, the class or style file and its <code>LICENSE</code>; the first four also share the same <code>content.tex</code> (sample sections) and <code>references.bib</code>. <code>ernie-style</code> is a full class with two document types (report, conference), a style manual (<code>manual.tex</code>), <code>ernie-kit.sty</code> (colours, table marks, plot styles, contributor lists) and a matplotlib style. All previews are in <a href="gallery">gallery/</a>.</sub>
+<sub>Each folder has <code>main.tex</code>, the class or style file and its <code>LICENSE</code>; the first four also share the same <code>content.tex</code> (sample sections) and <code>references.bib</code>. <code>ernie-style</code> is a full class with two document types (report, conference), example documents (<code>report.tex</code> with a benchmark chart on the cover, <code>main.tex</code>), a style manual (<code>manual.tex</code>), <code>ernie-kit.sty</code> (colours, table marks, plot styles, contributor lists) and a matplotlib style. All previews are in <a href="gallery">gallery/</a>.</sub>
 
 ### Variants
 
@@ -53,7 +53,7 @@ spells it correctly; the copies still don't.
 | <img src="gallery/meta-style--seed.png" alt="ByteDance Seed (2025), first page" width="84"> | **ByteDance Seed (2025)**<br><sub>in meta-style</sub> | `variant-seed.tex`: option `outline`: title between two rules, abstract in an outlined box |
 | <img src="gallery/qwen-style--tongyi.png" alt="Tongyi, first page" width="84"> | **Tongyi**<br><sub>in qwen-style</sub> | `variant-tongyi.tex`: option `abstractbox` |
 | <img src="gallery/qwen-style--ernie.png" alt="ERNIE 5.0, first page" width="84"> | **ERNIE 5.0**<br><sub>in qwen-style</sub> | `variant-ernie.tex`: option `titlepanel`: a red and blue band over one pale rounded panel that holds the logo, title, team, abstract and date; the report starts on page 2 |
-| <img src="gallery/ernie-style--conference.png" alt="ERNIE conference paper, first page" width="84"> | **ERNIE conference paper**<br><sub>in ernie-style</sub> | `variant-conference.tex`: option `conference`: research paper, the text starts on page 1, no contents page or back-references |
+| <img src="gallery/ernie-style--report.png" alt="ERNIE technical report, first page" width="84"> | **ERNIE technical report**<br><sub>in ernie-style</sub> | `report.tex`: the `report` type: standalone cover with the ERNIE symbol, optional benchmark comparison under the abstract, contents page and back-references (the research-paper example is `main.tex`) |
 | <img src="gallery/arxiv-style--longcat.png" alt="Meituan LongCat, first page" width="84"> | **Meituan LongCat**<br><sub>in arxiv-style</sub> | `variant-longcat.tex`: thick title rules replaced by a logo and a thin rule |
 
 ### Other labs
@@ -128,7 +128,7 @@ references, missing fonts and overfull boxes, writes the previews and packs `dis
 The README in each template folder gives the full commands and options; qwen-style also has the
 link colours `qslink` and `qsgray`.
 
-`ernie-style` (personal edition, 2026-12-15) is a class of its own with two document types, `report` and `conference`
+`ernie-style` (personal edition, 2026-12-16) is a class of its own with two document types, `report` and `conference`
 (see its [README](templates/ernie-style/README.md)):
 
 | What | ernie-style |
@@ -138,6 +138,7 @@ link colours `qslink` and `qsgray`.
 | Date | `\ERNIEsetup{date={December 2026}}` |
 | Colours | `Deep`, `Accent`, `Azure`, `Vermilion`, `Cobalt` (in `ernie-kit.sty`) |
 | Metadata rows | `\ERNIEauthor[lead=..., corresponding=...]{Name}{1}`, `\ERNIEsetup{project-url=..., code-url=...}` |
+| Report cover | `\ERNIEsetup{date={4 February 2026}, version={v1}, report-logo=auto}`; `\ERNIEcoverbenchmarks{Model}{\ERNIEbenchmark{Task}{score}{peers}}{note}` adds the benchmark chart under the abstract |
 
 Write the date yourself. Templates that print `\today` show the day the PDF was compiled, and arXiv
 recompiles: one report on arXiv shows a September date on a paper submitted in July.

@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ernie}[2026/12/15 v2.0 ERNIE technical reports and research papers]
+\ProvidesClass{ernie}[2026/12/16 v2.5 ERNIE technical reports and research papers]
 % Types:   report (default): cover page, contents page, back-references in the bibliography.
 %          conference: research papers and arXiv versions of conference papers; the text starts on page 1.
 % Options: times (default) or pagella body text; toc / notoc and backrefs / nobackrefs override the type;
@@ -7,7 +7,7 @@
 % Colours, table marks, plot styles and contributor lists are in ernie-kit.sty, which also works inside
 % conference templates.
 % The ERNIE wordmark is not included: put your own logo at logos/ernie.pdf (or .png); without one a
-% YOUR LOGO placeholder is shown.
+% YOUR LOGO placeholder is shown and the report cover watermark is omitted.
 \newif\ifernie@report
 \ernie@reporttrue
 \DeclareOption{report}{\ernie@reporttrue}
@@ -65,7 +65,9 @@
 \AddToHook{cmd/subsection/before}{\Needspace{3.5\baselineskip}}
 
 \graphicspath{{figures/}{logos/}}
-\hypersetup{pdfencoding=auto,psdextra,colorlinks,linkcolor=Reference,citecolor=Reference,urlcolor=Azure,
+% The metadata-aware hyperref driver does not support the legacy psdextra key.
+\IfDocumentMetadataF{\hypersetup{psdextra}}
+\hypersetup{pdfencoding=auto,colorlinks,linkcolor=Reference,citecolor=Reference,urlcolor=Azure,
   bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1,pdfdisplaydoctitle=true,pdflang=en-US}
 \pdfstringdefDisableCommands{\def\and{, }\def\\{ }}
 
@@ -77,12 +79,17 @@
 \newcommand{\erniedate}{}
 \newcommand{\ernieversion}{}
 \newcommand{\erniepartner}{}
+\newcommand{\ernie@reportlogo}{auto}
 \newcommand{\ernieshort}{}
 \newcommand{\ernieproject}{}
 \newcommand{\erniecode}{}
 \newcommand{\ernieinternnote}{Work done during an internship at Baidu.}
 \pgfkeys{/ernie/.is family,/ernie,
   partner-logo/.store in=\erniepartner, running-title/.store in=\ernieshort,
+  report-logo/.is choice,
+  report-logo/auto/.code={\def\ernie@reportlogo{auto}},
+  report-logo/symbol/.code={\def\ernie@reportlogo{symbol}},
+  report-logo/full/.code={\def\ernie@reportlogo{full}},
   publication/.store in=\erniepublication,
   series/.store in=\ernieorg, paper-type/.store in=\ernietype,
   date/.store in=\erniedate, version/.store in=\ernieversion,
@@ -193,7 +200,7 @@
       {\floatstyle{erniealgorithm}\newfloat{algorithm}{tbp}{loa}\floatname{algorithm}{Algorithm}}
       {\@ifpackageloaded{algorithm}{\floatstyle{erniealgorithm}\restylefloat{algorithm}}{}}%
     \floatstyle{plain}%
-    \captionsetup[algorithm]{position=top,font=detail,labelfont=brand,labelsep=quad}%
+    \captionsetup*[algorithm]{position=top,font=detail,labelfont=brand,labelsep=quad}%
     \providecommand*{\algorithmautorefname}{Algorithm}}\fi}
 \DeclareCaptionFont{detail}{\fontsize{9.7}{12.2}\selectfont}
 \DeclareCaptionFont{brand}{\sffamily\bfseries\color{Accent}}
@@ -332,34 +339,50 @@
 \def\ernie@strip#1: \@nil{\def\ernie@subtitle{#1}}
 \newsavebox{\erniewordmark}
 \newsavebox{\erniepartnerbox}
-% Wordmark: your logo file logos/ernie.pdf (or logos/ernie.png; a vector PDF wins over the PNG), else a placeholder
+% This repository ships no ERNIE logo. Put your own at logos/ernie.pdf (vector, preferred) or logos/ernie.png;
+% without one a YOUR LOGO box stands in for the wordmark and the cover watermark is left out.
+\newif\ifernie@haslogo
+\def\ernie@logofile{}
 \newcommand{\ernie@placeholderlogo}{%
   \tikz[baseline=-0.6ex]\node[draw=gray!70, rounded corners=2pt, inner xsep=6pt, inner ysep=4.2pt,
     font=\sffamily\bfseries\footnotesize, text=gray, minimum height=23.5pt]{YOUR LOGO};}
-\newcommand{\ernie@wordmark}{%
-  \IfFileExists{logos/ernie.pdf}{\includegraphics[height=23.5pt,alt={ERNIE}]{logos/ernie.pdf}}{%
-  \IfFileExists{logos/ernie.png}{\includegraphics[height=23.5pt,alt={ERNIE}]{logos/ernie.png}}{%
-  \IfFileExists{ernie.pdf}{\includegraphics[height=23.5pt,alt={ERNIE}]{ernie.pdf}}{%
-  \IfFileExists{ernie.png}{\includegraphics[height=23.5pt,alt={ERNIE}]{ernie.png}}{%
-  \ernie@placeholderlogo}}}}}%
+\newcommand{\ernie@findlogo}{%
+  \IfFileExists{logos/ernie.pdf}{\ernie@haslogotrue\def\ernie@logofile{logos/ernie.pdf}}{%
+  \IfFileExists{logos/ernie.png}{\ernie@haslogotrue\def\ernie@logofile{logos/ernie.png}}{%
+  \IfFileExists{ernie.pdf}{\ernie@haslogotrue\def\ernie@logofile{ernie.pdf}}{%
+  \IfFileExists{ernie.png}{\ernie@haslogotrue\def\ernie@logofile{ernie.png}}{}}}}}%
 \AtBeginDocument{%
+  \ernie@findlogo
   \expandafter\ernie@split\@title: \@nil
-  \sbox{\erniewordmark}{\ernie@wordmark}%
+  \sbox{\erniewordmark}{\ifernie@haslogo
+    \includegraphics[height=23.5pt,alt={ERNIE}]{\ernie@logofile}\else\ernie@placeholderlogo\fi}%
   \ifx\erniepartner\@empty\else
     \sbox{\erniepartnerbox}{\includegraphics[width=.43\textwidth,height=23.6pt,keepaspectratio,alt={Partner logo}]{\erniepartner}}%
   \fi}
+% One title scale for papers and reports. A paper keeps the subtitle separator.
+\newcommand{\ernie@titlepunct}{\ifernie@report\else\ifx\ernie@subtitle\@empty\else:\fi\fi}
 \newcommand{\ernieheading}{%
-  {\sffamily\bfseries\color{Deep}\raggedright\fontsize{26}{28}\selectfont
-   \setbox\@tempboxa=\hbox{\let\\\space\ernie@title\ifx\ernie@subtitle\@empty\else:\fi}%
-   \ifdim\wd\@tempboxa>1.85\linewidth\fontsize{22}{24.5}\selectfont
-   \else\ifdim\wd\@tempboxa>\linewidth\fontsize{24}{26.5}\selectfont\fi\fi
-   \ernie@title\ifx\ernie@subtitle\@empty\else:\fi\par}%
+  {\sffamily\bfseries\raggedright\color{Deep}%
+    \fontsize{22}{26}\selectfont
+    \setbox\@tempboxa=\hbox{\let\\\space\ernie@title\ernie@titlepunct}%
+    \ifdim\wd\@tempboxa>2\linewidth \fontsize{19}{22.5}\selectfont
+    \else\ifdim\wd\@tempboxa>\linewidth \fontsize{20}{23.5}\selectfont
+    \fi\fi
+    \ernie@title\ernie@titlepunct\par}%
   \ifx\ernie@subtitle\@empty\else
-    \vspace{1.8pt}%
-    {\sffamily\raggedright\fontsize{18.3}{21.3}\selectfont\color{Link}\ernie@subtitle\par}%
+    \vspace{5pt}%
+    {\sffamily\raggedright\fontsize{15.5}{19}\selectfont\color{Link}\ernie@subtitle\par}%
   \fi}
+% Both layouts use the same running title. Select XCharter locally so that
+% the body and mathematics keep the document's chosen font family.
+\definecolor{ernieRunningInk}{HTML}{3F4B59}
+\IfFileExists{T1XCharter-TLF.fd}
+  {\newcommand{\ernie@headfont}{\fontfamily{XCharter-TLF}}}
+  {\newcommand{\ernie@headfont}{\rmfamily}%
+   \ClassInfo{ernie}{XCharter unavailable. Using the body font for running titles}}
 \newcommand{\erniehead}{%
-  \normalfont\fontsize{9.4}{11}\selectfont\color{Slate}\let\\\space
+  \normalfont\ernie@headfont\fontsize{8.5}{10.5}\selectfont
+  \color{ernieRunningInk}\frenchspacing\let\\\space
   \ifx\ernieshort\@empty
     \let\ernie@running\@title
     \setbox\@tempboxa=\hbox{\ernie@running}%
@@ -367,7 +390,7 @@
   \else\let\ernie@running\ernieshort\fi
   \setbox\@tempboxa=\hbox{\ernie@running}%
   \ifdim\wd\@tempboxa>\headwidth
-    \raisebox{0pt}[9pt][2pt]{\parbox[b]{\headwidth}{\centering\fontsize{8.6}{9.7}\selectfont\ernie@running}}%
+    \raisebox{0pt}[9pt][2pt]{\parbox[b]{\headwidth}{\centering\fontsize{8}{9.4}\selectfont\ernie@running}}%
   \else\box\@tempboxa\fi}
 \newcommand{\ernie@dot}{\hspace{.65em}\textcolor{Slate!72}{\textbullet}\hspace{.65em}}
 \newcommand{\ernie@imprint}{%
@@ -388,7 +411,8 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[C]{\erniehead}
-\renewcommand{\headrule}{\vskip 5pt{\color{Hairline}\hrule height .38pt width\headwidth}\vskip-5.38pt}
+\renewcommand{\headrule}{%
+  \vskip 1.8pt{\color{Hairline}\hrule height .4pt width\headwidth}\vskip-2.2pt}
 \fancyfoot[C]{\folio}
 \fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrule}{}%
   \fancyfoot[L]{\ernie@imprint}%
@@ -401,6 +425,228 @@
     \textcolor{Vermilion}{\rule{\dimexpr\titleinset+\wd\erniewordmark\relax}{2pt}}%
     \textcolor{Cobalt}{\rule{\dimexpr\linewidth+\titleinset-\wd\erniewordmark\relax}{2pt}}}\par
   \nointerlineskip}
+% Both front pages use the same inset, corner radius, background and top rule.
+\tcbset{ernie title/.style={
+  skin=standard,colback=Mist,colframe=Mist,arc=5pt,boxrule=0pt,
+  boxsep=0pt,left=\titleinset,right=\titleinset,
+  width=\dimexpr\linewidth+2\titleinset\relax,enlarge left by=-\titleinset,enlarge right by=-\titleinset,
+  before={\par\thispagestyle{#1}\vspace*{\dimexpr-\headheight-\headsep-15pt\relax}\brandrule\noindent},
+  before upper={\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}}}}
+
+% \ERNIEcoverbenchmarks[maximum]{model}{rows}{source note} is optional.
+% Keep report data inert when a document switches to conference mode.
+\newcommand{\ERNIEcoverbenchmarks}[4][100]{%
+  \ifernie@report
+    \ifdim#1pt>0pt
+      \def\ernie@results{\def\ernie@maxscore{#1}\ernie@comparison{#2}{#3}{#4}}%
+    \else
+      \ClassError{ernie}{The benchmark axis maximum must be positive}{Choose a positive maximum.}%
+    \fi
+  \fi}
+\ifernie@report
+% Keep decorative artwork out of the reading order in tagged PDFs.
+\newcommand{\ernie@decoration}[1]{%
+  \ifdefined\SuspendTagging\SuspendTagging{ernie-art}\fi
+  #1%
+  \ifdefined\ResumeTagging\ResumeTagging{ernie-art}\fi}
+% The supplied horizontal logo starts with the cube, followed by a clear gap.
+% Clip in TeX to retain the original asset and its resolution.
+\newcommand{\ernie@symbol}{%
+  \ifernie@haslogo
+  \begin{pgfpicture}
+    \pgfpathrectangle{\pgfpointorigin}{\pgfpoint{.878\ht\erniewordmark}{\ht\erniewordmark}}
+    \pgfusepath{clip}
+    \pgftext[left,bottom]{\usebox{\erniewordmark}}%
+  \end{pgfpicture}%
+  \else\usebox{\erniewordmark}\fi}
+\ExplSyntaxOn
+\cs_new_protected:Npn \ernie@coverlogo
+  {
+    \str_case:VnF \ernie@reportlogo
+      {
+        {symbol}{\ernie@decoration{\ernie@symbol}}
+        {full}{\usebox{\erniewordmark}}
+      }
+      {
+        \exp_args:NnV \regex_match:nnTF { \A \s* ERNIE } \@title
+          {\ernie@decoration{\ernie@symbol}}{\usebox{\erniewordmark}}
+      }
+  }
+\ExplSyntaxOff
+\newcommand{\ernie@covermeta}{%
+  \sffamily\fontsize{10.5}{13}\selectfont\color{Slate}%
+  \ifx\ernieversion\@empty\else\ernieversion
+    \ifx\erniedate\@empty\else\ernie@dot\fi\fi\erniedate}
+\newcommand{\ernie@coverhead}{%
+  \noindent\makebox[\linewidth][l]{%
+    \raisebox{-.5\height}{\resizebox{!}{24pt}{\ernie@coverlogo}}\hfill
+    \ifx\erniepartner\@empty
+      \raisebox{-.5\height}{\ernie@covermeta}%
+    \else
+      \raisebox{-.5\height}{\usebox{\erniepartnerbox}}%
+    \fi}\par}
+\renewcommand{\maketitle}{%
+  \ernie@coverhead
+  \vspace{24pt minus 13pt}%
+  \ernieheading
+  \vspace{11pt minus 4pt}%
+  {\sffamily\bfseries\fontsize{12}{14.5}\selectfont\color{Deep}\noindent\erniebyline\par}%
+  {\sffamily\fontsize{10.8}{13}\selectfont\color{Slate}\ernieinstitutions}%
+  \ifx\erniepartner\@empty\else{\vspace{5pt}\ernie@covermeta\par}\fi}
+\renewenvironment{abstract}{%
+  \par\vspace{20pt minus 10pt}%
+  {\sffamily\bfseries\fontsize{12}{14}\selectfont\color{Azure}Abstract\par}%
+  \vspace{5pt}%
+  \fontsize{11}{14.3}\selectfont\ignorespaces}
+  {\par\nobreak\erniecontacts}
+\newcommand{\ernie@covernotes}{%
+   \par\begingroup
+     \let\ernieversion\@empty\let\erniedate\@empty
+     \sbox{\@tempboxa}{{\ernie@imprint}{\ernie@resources}}%
+     \ifdim\wd\@tempboxa>0pt
+       \nobreak\vspace{13pt}\noindent{\ernie@imprint}\hfill{\ernie@resources}\par
+     \fi
+   \endgroup}
+
+% Paired bars and a numeric score, signed gap and rank for each benchmark.
+% The shared axis starts at zero. Peers tied with the model share its rank.
+\let\ernie@results\@empty
+\newbox\ernie@resultbox
+\newdimen\ernie@plotwidth
+\newdimen\ernie@resultshrink
+\newcommand{\ernie@key}[1]{\textcolor{#1}{\rule[1.5pt]{13pt}{4.5pt}}}
+\newcommand{\ernie@comparison}[3]{%
+  \global\ernie@resultshrink=11pt
+  \ernie@plotwidth=.376\linewidth
+  \sffamily\color{Deep}\parindent=0pt\parskip=0pt
+  \fontsize{10}{12}\selectfont
+  \noindent{\bfseries\fontsize{16.3}{19.5}\selectfont Benchmark results}\hfill
+  \ernie@key{Accent}\enspace #1\qquad\ernie@key{ernie2}\enspace Best peer\par
+  \vskip 14pt minus 5pt
+  {\color{Slate}\ernie@sb\noindent
+    \makebox[.242\linewidth][l]{Benchmark}%
+    \makebox[\ernie@plotwidth][s]{%
+      \makebox[0pt]{0}\hfill\makebox[0pt]{\fpeval{\ernie@maxscore/4}}\hfill
+      \makebox[0pt]{\fpeval{\ernie@maxscore/2}}\hfill
+      \makebox[0pt]{\fpeval{3*\ernie@maxscore/4}}\hfill\makebox[0pt]{\ernie@maxscore}}%
+    \makebox[.142\linewidth][r]{Score}%
+    \makebox[.13\linewidth][r]{Gap}%
+    \makebox[.11\linewidth][r]{Rank}\par}
+  \vskip 6pt{\color{Hairline}\hrule height .6pt}
+  #2\par
+  \vskip 6.5pt minus 3pt{\color{Hairline}\hrule height .6pt}\vskip 9pt minus 3pt
+  {\color{Slate}\raggedright\fontsize{9.8}{12.5}\selectfont #3\par}}
+\newcommand{\ernie@bar}[2]{%
+  \makebox[\ernie@plotwidth][l]{%
+    \rlap{\textcolor{Accent}{\rule[4.4pt]{\fpeval{#1/\ernie@maxscore}\ernie@plotwidth}{4.6pt}}}%
+    \rlap{\textcolor{ernie2}{\rule[-1.4pt]{\fpeval{#2/\ernie@maxscore}\ernie@plotwidth}{4.6pt}}}}}
+\newcommand{\ernie@benchlabel}[1]{%
+  \fontsize{11.4}{13}\selectfont
+  \sbox{\@tempboxa}{#1}%
+  \ifdim\wd\@tempboxa>.223\linewidth
+    \parbox[c]{.223\linewidth}{\raggedright\small #1}%
+  \else\usebox{\@tempboxa}\fi}
+\newcommand{\ernie@showgap}[1]{%
+  \ifdim#1pt<0pt \ensuremath{-}\else\ifdim#1pt>0pt \ensuremath{+}\fi\fi
+  \pgfmathprintnumber[fixed,precision=2,fixed zerofill,assume math mode=true]{\fpeval{abs(#1)}}}
+\ExplSyntaxOn
+\int_new:N \l_ernie_rank_int
+\fp_new:N \l_ernie_best_fp
+\NewDocumentCommand \ERNIEbenchmark { m m m }
+  {
+    \group_begin:
+      \global\advance\ernie@resultshrink by 7pt
+      \clist_if_empty:nT {#3}
+        { \ClassError{ernie}{No~peer~scores~for~#1}{Supply~at~least~one~comparison~score.} }
+      \fp_compare:nT { min(#2,#3) < 0 || max(#2,#3) > \ernie@maxscore }
+        { \ClassError{ernie}{Score~outside~the~plot~range~for~#1}
+            {Check~the~scores~and~the~optional~axis~maximum.} }
+      \int_set:Nn \l_ernie_rank_int {1}
+      \fp_zero:N \l_ernie_best_fp
+      \clist_map_inline:nn {#3}
+        {
+          \fp_compare:nNnT {##1} > {#2} { \int_incr:N \l_ernie_rank_int }
+          \fp_set:Nn \l_ernie_best_fp { max(\l_ernie_best_fp,##1) }
+        }
+      \vskip 7pt~minus~7pt\relax
+      \noindent\rule[-6.5pt]{0pt}{20pt}
+      \makebox[.242\linewidth][l]{\ernie@benchlabel{#1}}
+      \ernie@decoration{\ernie@bar{#2}{\fp_use:N\l_ernie_best_fp}}
+      \makebox[.142\linewidth][r]{\fontsize{12.4}{14}\selectfont\bfseries #2}
+      \makebox[.13\linewidth][r]{
+        \fontsize{11.5}{13}\selectfont\color{Slate}
+        \ernie@showgap{\fp_eval:n{round(#2-\l_ernie_best_fp,2)}}}
+      \makebox[.11\linewidth][r]{
+        {\fontsize{12.4}{14}\selectfont\bfseries
+         \int_compare:nNnT {\l_ernie_rank_int}={1}{\color{Azure}}
+         \int_use:N\l_ernie_rank_int}
+        \,{\color{Slate}/\,\int_eval:n{\clist_count:n{#3}+1}}}
+      \par
+    \group_end:
+  }
+\ExplSyntaxOff
+
+% Reuse the original symbol at low opacity. Reserve a gap below the panel
+% and scale the mark uniformly into the space left on this page.
+\newcommand{\ernie@coverart}{%
+  \iferniemotif\ifernie@haslogo
+    \@tempdima=\dimexpr\pagegoal-\pagetotal-34pt\relax
+    \ifdim\@tempdima>.36\textheight \@tempdima=.36\textheight\fi
+    \ifdim\@tempdima>50pt
+      \edef\ernie@markheight{\the\@tempdima}%
+      \vfill\nointerlineskip
+      \hbox to \linewidth{\hfil\ernie@decoration{%
+        % A tagged image box carries a unique content ID. Do not copy it twice.
+        \sbox{\erniewordmark}{\includegraphics[height=\ht\erniewordmark]{ernie}}%
+        \begin{pgfpicture}
+          \pgfsetfillopacity{.10}%
+          \pgftext[left,bottom]{\resizebox{!}{\ernie@markheight}{\ernie@symbol}}%
+        \end{pgfpicture}}\hskip-\titleinset}%
+    \fi
+  \fi\fi}
+
+\tcbuselibrary{breakable}
+\newbox\ernie@coverbody
+% Allow 32pt for the panel and 28pt above the chart. Shrink the three
+% title gaps first (13+4+10pt), then the row spacing. If still too tall,
+% let the abstract break naturally and keep the chart together.
+\newcommand{\ernie@fitcover}{%
+  \@tempdima=\dimexpr\ht\ernie@coverbody+\dp\ernie@coverbody+32pt-\textheight\relax
+  \ifvoid\ernie@resultbox
+    \ernie@resultshrink=0pt
+  \else
+    \advance\@tempdima by \dimexpr\ht\ernie@resultbox+\dp\ernie@resultbox+28pt\relax
+  \fi
+  \ifdim\@tempdima>\dimexpr27pt+\ernie@resultshrink\relax \@tempdima=0pt\relax\fi
+  \ifdim\@tempdima>27pt
+    \global\setbox\ernie@resultbox=\vbox to
+      \dimexpr\ht\ernie@resultbox-\@tempdima+27pt\relax{\unvbox\ernie@resultbox}%
+    \@tempdima=27pt\relax
+  \fi
+  \ifdim\@tempdima>0pt
+    \vbox to \dimexpr\ht\ernie@coverbody-\@tempdima\relax{\unvbox\ernie@coverbody}%
+  \else\unvbox\ernie@coverbody\fi}
+\newcommand{\ernie@finishcover}{%
+  \par
+  \ifvoid\ernie@resultbox\else
+    \vskip 28pt\nointerlineskip
+    \ifdim\ht\ernie@resultbox>\textheight
+      \unvbox\ernie@resultbox
+    \else\box\ernie@resultbox\fi
+  \fi
+  \ifnum\value{page}=1 \ernie@coverart\fi\clearpage}
+\newenvironment{titlepanel}
+  {\begin{tcolorbox}[ernie title=empty,breakable,top=20pt,bottom=20pt,
+     after={\ernie@finishcover}]%
+   \setbox\ernie@coverbody=\vbox\bgroup}
+  {\par\ernie@covernotes\egroup
+   % Build the chart only once, in reading order, before the panel group ends.
+   \ifx\ernie@results\@empty\else
+     \global\setbox\ernie@resultbox=\vbox{\begingroup\ernie@results\endgroup}%
+   \fi
+   \ernie@fitcover
+   \end{tcolorbox}}
+\else
 \newcommand{\erniecorner}{%
   \iferniemotif
   \begin{pgfscope}
@@ -425,19 +671,16 @@
     \pgfusepath{fill}
   \end{pgfscope}
   \fi}
-\newtcolorbox{titlepanel}{skin=standard,colback=Mist,colframe=Mist,arc=5pt,boxrule=0pt,
-  boxsep=0pt,left=\titleinset,right=\titleinset,top=16pt,bottom=15pt,
-  width=\dimexpr\linewidth+2\titleinset\relax,enlarge left by=-\titleinset,enlarge right by=-\titleinset,
-  before={\par\thispagestyle{opening}\vspace*{\dimexpr-\headheight-\headsep-15pt\relax}\brandrule\noindent},after={\par},
-  overlay={\erniecorner},before upper={\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}}}
+\newtcolorbox{titlepanel}{ernie title=opening,top=16pt,bottom=15pt,
+  overlay={\erniecorner},after={\par}}
 \renewcommand{\maketitle}{%
   \noindent\makebox[\linewidth][l]{%
     \raisebox{-.5\height}{\usebox{\erniewordmark}}%
     \ifx\erniepartner\@empty\else\hfill
       \raisebox{\dimexpr-.5\height+.9pt\relax}{\usebox{\erniepartnerbox}}\fi}\par
-  \vspace{13.5pt}%
+  \vspace{14.2pt}%
   \ernieheading
-  \vspace{9pt}%
+  \vspace{11pt}%
   {\sffamily\bfseries\fontsize{11.9}{14.5}\selectfont\color{black!88}\erniebyline\par}
   {\sffamily\fontsize{10.6}{13}\selectfont\color{Slate}\ernieinstitutions}}
 \renewenvironment{abstract}{%
@@ -446,3 +689,4 @@
   \vspace{3.2pt}
   \fontsize{10.6}{13.2}\selectfont\ignorespaces}
   {\par\erniecontacts}
+\fi

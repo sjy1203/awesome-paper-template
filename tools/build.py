@@ -3,7 +3,7 @@
 
 Usage: python3 tools/build.py [template ...]
 Needs: TeX Live (pdflatex, bibtex, latexmk). PyMuPDF (pip install pymupdf) for the previews.
-Builds main.tex and every variant-*.tex in each template folder.
+Builds main.tex and every variant-*.tex in each template folder, plus any extra examples named in EXTRA_TEX.
 Outputs: gallery/<template>[--<variant>].png (page 1) and -p2.png (page 2), dist/<template>.zip
 """
 import re
@@ -17,6 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = ROOT / "templates"
 SOURCE_SUFFIXES = {".tex", ".cls", ".sty", ".mplstyle", ".bib", ".bst", ".pdf", ".png", ".jpg", ".md"}
+# more top-level examples to compile for the previews (they render as gallery/<template>--<stem>.png)
+EXTRA_TEX = {"ernie-style": ["report.tex"]}
 
 
 def sources(folder):
@@ -34,7 +36,7 @@ def build(name):
             shutil.copy(f, work / f.name)
         problems = []
         for tex in sorted(work.glob("*.tex")):
-            if tex.name == "main.tex" or tex.name.startswith("variant-"):
+            if tex.name == "main.tex" or tex.name.startswith("variant-") or tex.name in EXTRA_TEX.get(name, []):
                 problems += [f"{tex.stem}: {p}" for p in compile_one(work, tex.stem, name)]
         pack(src, name)
     return problems

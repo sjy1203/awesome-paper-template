@@ -15,14 +15,34 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FILES = ["ernie.cls", "ernie-kit.sty", "ernie.mplstyle", "main.tex", "manual.tex", "variant-conference.tex",
-         "authors.tex", "authors-collaboration.tex"]
-TITLE = "\\title{ERNIE Research Paper Template: A worked example of sequence batching}"
+FILES = ["ernie.cls", "ernie-kit.sty", "ernie.mplstyle"] + sorted(p.name for p in ROOT.glob("*.tex"))
+OPTIONAL_DIRS = ["logos", "figures"]  # copied when present; this repository ships neither
+CLASS = r"\\documentclass(?:\[[^\]\n]*\])?\{ernie\}"
+
+
+def active(pattern, transform):
+    """Only edit a command that starts a line, never an example inside a comment."""
+    command = re.compile(r"^[ \t]*" + pattern, re.M)
+
+    def edit(s):
+        result, count = command.subn(lambda m: transform(m.group()), s)
+        assert count == 1, f"case setup: expected one active {pattern}, found {count}"
+        return result
+    return edit
+
+
+def documentclass(options=""):
+    opts = f"[{options}]" if options else ""
+    return active(CLASS, lambda _: r"\documentclass" + opts + "{ernie}")
 
 
 def preamble(text):
-    """Add lines right after \\documentclass."""
-    return lambda s: re.sub(r"(\\documentclass(\[[^\]]*\])?\{ernie\}\n)", lambda m: m.group(1) + text + "\n", s, count=1)
+    """Add lines right after the active class declaration."""
+    return active(CLASS + r"[^\n]*", lambda line: line + "\n" + text)
+
+
+def title(text):
+    return active(r"\\title\{.*\}", lambda _: r"\title{" + text + "}")
 
 
 def replace(old, new):
@@ -40,27 +60,65 @@ def chain(*edits):
     return edit
 
 
+# Exercise ties, zero scores, an alternate axis and different comparison sets.
+SCORES = r"""\ERNIEcoverbenchmarks[1000]{Model A}{%
+  \ERNIEbenchmark{Tie}{890.50}{810,890.50,782}
+  \ERNIEbenchmark{Second place}{702.25}{1000,590.40}
+  \ERNIEbenchmark{Lower bound}{0}{1000}
+  \ERNIEbenchmark{Upper bound}{1000}{0}
+}{Scores in a test comparison.}"""
+ONE_PAGE = replace(r"\end{titlepanel}", r"""\end{titlepanel}
+\ifnum\value{page}=2\else\errmessage{Expected a one-page cover}\fi""")
+
+
+# Apply each configuration to the active class regardless of the example selected in main.tex.
 CASES = [
-    ("report", "main.tex", None),
-    ("conference", "main.tex", replace("\\documentclass{ernie}", "\\documentclass[conference]{ernie}")),
-    ("pagella", "main.tex", replace("\\documentclass{ernie}", "\\documentclass[pagella]{ernie}")),
-    ("conference-toc-backrefs", "main.tex", replace("\\documentclass{ernie}", "\\documentclass[conference,toc,backrefs]{ernie}")),
-    ("joint-authors", "main.tex", replace("\\input{authors}", "\\input{authors-collaboration}")),
+    ("report", "main.tex", documentclass()),
+    ("conference", "main.tex", documentclass("conference")),
+    ("pagella", "main.tex", documentclass("report,pagella")),
+    ("conference-toc-backrefs", "main.tex", documentclass("conference,toc,backrefs")),
+    ("joint-authors", "main.tex", chain(documentclass("conference"),
+        active(r"\\input\{authors(?:-collaboration)?\}", lambda _: r"\input{authors-collaboration}"))),
+    ("report-notoc", "main.tex", documentclass("report,notoc")),
+    ("report-full-logo", "main.tex", chain(documentclass("report"),
+        preamble(r"\ERNIEsetup{report-logo=full,motif=false}"))),
+    ("report-joint", "main.tex", chain(documentclass("report"),
+        active(r"\\input\{authors(?:-collaboration)?\}", lambda _: r"\input{authors-collaboration}"),
+        preamble(r"\ERNIEsetup{version={v1.0},date={4 February 2026}}"))),
+    ("report-short-title", "main.tex", chain(documentclass("report"), title("ERNIE 5.0"))),
+    ("report-long-title", "main.tex", chain(documentclass("report"),
+        title("ERNIE Models for Efficient Multimodal Reasoning Across Languages and Long Contexts: "
+              "Pretraining, post-training and evaluation"))),
+    ("report-long-abstract", "main.tex", chain(documentclass("report,notoc"),
+        title("ERNIE Models for Efficient Multimodal Reasoning Across Languages and Long Contexts: "
+              "Pretraining, post-training and evaluation"),
+        replace(r"\end{abstract}", "Pairing sequences of similar length reduces the number of padding positions. " * 24
+                + r"\end{abstract}"),
+        ONE_PAGE)),
+    ("report-other-title", "main.tex", chain(documentclass("report"),
+        title("Sequence Batching: Measuring padding costs"))),
     ("amsthm", "main.tex", chain(preamble("\\usepackage{amsthm}\n\\newtheorem{theorem}{Theorem}"),
-        replace("\\subsection{Interpreting the counts}",
+        replace("\\end{document}",
                 "\\begin{theorem}Sorting never increases padding.\\end{theorem}\n\\begin{proof}By exchange.\\end{proof}\n"
-                "\\subsection{Interpreting the counts}"))),
+                "\\end{document}"))),
     ("algorithm2e", "main.tex", preamble("\\usepackage[ruled]{algorithm2e}")),
     ("algorithm-algpseudocode", "main.tex", preamble("\\usepackage{algorithm}\n\\usepackage{algpseudocode}")),
-    ("noalgorithm", "main.tex", chain(replace("\\documentclass{ernie}", "\\documentclass[noalgorithm]{ernie}"),
-                                     preamble("\\usepackage{algorithm}"))),
-    ("title-line-break", "main.tex", replace(TITLE, TITLE.replace("Template: A", "Template:\\\\ A"))),
+    ("noalgorithm", "main.tex", chain(documentclass("noalgorithm"), preamble("\\usepackage{algorithm}"))),
+    ("title-line-break", "main.tex", chain(documentclass("report"),
+        title(r"ERNIE Research Paper Template:\\ A worked example of sequence batching"))),
     ("numeric-citations", "main.tex", preamble("\\setcitestyle{numbers,square}")),
     ("common-packages", "main.tex", preamble("\\usepackage{cleveref}\n\\usepackage{subcaption}\n\\usepackage{enumitem}\n"
                                               "\\usepackage{siunitx}\n\\usepackage{multirow}\n\\usepackage{listings}")),
-    ("tagged-pdf", "main.tex", replace("% \\DocumentMetadata{", "\\DocumentMetadata{")),
+    ("tagged-pdf", "main.tex", chain(documentclass("report"), replace("% \\DocumentMetadata{", "\\DocumentMetadata{"))),
+    ("report-score-scale", "main.tex", chain(documentclass("report,notoc"), preamble(SCORES), ONE_PAGE)),
+    ("report-score-long", "report.tex", chain(documentclass("report,notoc"),
+        replace(r"\end{abstract}", "We compare all five models on a common set of language tasks. " * 14
+                + r"\end{abstract}"), ONE_PAGE)),
+    ("report-score-tagged", "report.tex", replace("% \\DocumentMetadata{", "\\DocumentMetadata{")),
     ("manual", "manual.tex", None),
 ]
+CASES.append(("report-example", "report.tex", None))
+
 # ernie-kit.sty on its own, as inside a conference template
 KIT_ONLY = r"""\documentclass{article}
 \usepackage{booktabs}
@@ -78,7 +136,8 @@ Model A & 74.0 & \second{60.4}\\ \ernierow ERNIE-X & \best{78.3}\,\up{5.2} & \be
 \ERNIEcontributors[2]
 \end{document}
 """
-PROBLEMS = re.compile(r"^(!.*|Overfull \\[hv]box.*|LaTeX Warning: (Reference|Citation|Hyper reference).*undefined.*|"
+PROBLEMS = re.compile(r"^(!.*|pdfTeX warning: .*pop empty color page stack.*|LaTeX Warning: Label .*multiply defined.*|"
+                      r"Overfull \\[hv]box.*|LaTeX Warning: (Reference|Citation|Hyper reference).*undefined.*|"
                       r"Package natbib Warning: Citation.*undefined.*|LaTeX Font Warning: Font shape.*undefined.*)$", re.M)
 
 
@@ -86,10 +145,10 @@ def run(name, main, edit, workdir):
     d = workdir / name
     d.mkdir()
     for f in FILES:
-        src = ROOT / f
-        (shutil.copytree if src.is_dir() else shutil.copy)(src, d / f)
-    if (ROOT / "logos").is_dir():
-        shutil.copytree(ROOT / "logos", d / "logos")
+        shutil.copy(ROOT / f, d / f)
+    for name_dir in OPTIONAL_DIRS:
+        if (ROOT / name_dir).is_dir():
+            shutil.copytree(ROOT / name_dir, d / name_dir)
     if name == "kit-only":
         (d / main).write_text(KIT_ONLY)
     elif edit:

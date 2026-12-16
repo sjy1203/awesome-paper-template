@@ -7,7 +7,7 @@
 
 \title{ERNIE Template Style Manual: Components and conventions}
 \ERNIEsetup{
-  date={December 2026}, version={v2.0},
+  date={December 2026}, version={v2.5},
   subject={Style manual of the ERNIE LaTeX template},
   keywords={LaTeX template, technical report, style manual}
 }
@@ -20,10 +20,9 @@
 \begin{titlepanel}
 \maketitle
 \begin{abstract}
-This manual shows each part of the ERNIE template on a page of its own: the two document types and their
-options, headings and text, colours, tables, plots, algorithms and theorems, contributor lists, and
-references with back-references. Every example is set with the commands it describes, so the source of
-this file doubles as a reference. All numbers in the examples are made up for illustration.
+This manual illustrates the two document types, text styles, colours, tables, plots, algorithms,
+theorems, contributor lists and bibliography settings. Each section demonstrates one component. Every example is set with the commands it describes, so the source of
+this file doubles as a reference. The benchmark example uses published scores. The remaining numerical examples are illustrative.
 \end{abstract}
 \end{titlepanel}
 
@@ -48,6 +47,28 @@ for research papers and for the arXiv version of a paper accepted at ACL, ICLR o
 \bottomrule
 \end{tabular}
 \end{table}
+\paragraph{First-page titles.}
+Papers and reports use 22\,pt Source Sans 3 Bold for the main title and 15.5\,pt Regular for the subtitle.
+Long main titles scale down to 20 or 19\,pt.
+\paragraph{Report covers.}
+Reports with titles that start with ERNIE use the cube alone.
+Other titles keep the full wordmark. To override this choice, set \texttt{report-logo} to
+\texttt{symbol} or \texttt{full} inside \verb|\ERNIEsetup{...}|.
+The date and version move below the byline when a partner logo occupies the upper right.
+Both layouts use a pale blue title panel beneath a red and blue rule. The report repeats the ERNIE
+symbol as a watermark in the lower right. It shrinks to fit the space below the panel.
+To hide the watermark, set \verb|\ERNIEsetup{motif=false}|.
+
+\paragraph{Benchmark results.}
+The optional \verb|\ERNIEcoverbenchmarks{model}{rows}{note}| places a comparison under the abstract.
+Each row gives the benchmark, the model score and a comma-separated list of peer scores, as in
+\verb|\ERNIEbenchmark{SimpleQA}{74.01}{28.02,54.00,51.30,69.33}|.
+The blue bar shows the model score and the grey bar shows the strongest peer. The gap is their
+difference. Higher scores rank first and ties share a rank. The scale runs from 0 to 100 by default.
+See \texttt{report.tex} for a complete example with a source note and a matching table.
+
+\paragraph{Research papers.}
+The example in \texttt{main.tex} uses the compact title panel and the full wordmark.
 Submissions to a conference must use the venue's own style file. Load \texttt{ernie-kit.sty} in that
 template to keep the colours, table marks, plot styles and contributor lists of
 Sections~\ref{sec:colours} to~\ref{sec:contributors}; it does not change the page layout or the fonts.
@@ -60,6 +81,12 @@ Paragraphs are separated by a small space instead of an indent.
 Body text is set in 11\,pt Times with about 104 characters per line, close to most single-column reports
 of large language models. The \texttt{pagella} option switches to Palatino.\footnote{Footnotes use the
 standard \texttt{\textbackslash footnote} command.}
+
+\paragraph{Running titles.}
+Reports and research papers share a centred 8.5\,pt XCharter running title in dark blue-grey
+(\texttt{\#3F4B59}) above a 0.4\,pt pale blue rule. Use \verb|\ERNIEsetup{running-title={Short title}}|
+to shorten the running title without changing the first page or PDF metadata.
+
 \subsubsection{A subsubsection heading}
 \paragraph{Run-in heading.} The fourth level runs into its paragraph.
 \begin{contributions}

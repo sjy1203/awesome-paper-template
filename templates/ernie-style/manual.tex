@@ -7,7 +7,7 @@
 
 \title{ERNIE Template Style Manual: Components and conventions}
 \ERNIEsetup{
-  date={December 2026}, version={v2.8},
+  date={December 2026}, version={v2.9},
   subject={Style manual of the ERNIE LaTeX template},
   keywords={LaTeX template, technical report, style manual}
 }
@@ -62,9 +62,9 @@ Reports with titles that start with ERNIE use the cube alone.
 Other titles keep the full wordmark. To override this choice, set \texttt{report-logo} to
 \texttt{symbol} or \texttt{full} inside \verb|\ERNIEsetup{...}|.
 The date and version move below the byline when a partner logo occupies the upper right.
-Both layouts use a pale blue title panel beneath a red and blue rule. The report repeats the ERNIE
-symbol as a watermark in the lower right. It shrinks to fit the space below the panel.
-To hide the watermark, set \verb|\ERNIEsetup{motif=false}|.
+Both layouts use a pale blue panel beneath a red and blue rule. A faint geometric motif sits in
+the lower right corner of the panel, behind the abstract. Use \verb|\ERNIEsetup{motif=false}|
+to hide the motif and keep the blue background.
 
 \paragraph{Benchmark results.}
 The optional \verb|\ERNIEcoverbenchmarks{model}{rows}{note}| places a comparison under the abstract.

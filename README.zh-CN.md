@@ -133,7 +133,9 @@ latexmk -pdf main.tex
 | 颜色 | `Deep`、`Accent`、`Azure`、`Vermilion`、`Cobalt`（在 `ernie-kit.sty`） |
 | 链接、通讯作者 | `\ERNIEauthor[lead=..., corresponding=...]{Name}{1}`、`\ERNIEsetup{project-url=..., code-url=...}` |
 | 报告封面 | `\ERNIEsetup{date={4 February 2026}, version={v1}, report-logo=auto}`；`\ERNIEcoverbenchmarks{Model}{\ERNIEbenchmark{Task}{score}{peers}}{note}` 在摘要下加榜单 |
+| 标题框底纹 | 摘要区域右下角的浅色几何底纹，报告封面和论文首页相同；`\ERNIEsetup{motif=false}` 只保留淡蓝底色 |
 | 正文、目录、图注 | 默认 10.3 pt Pagella（`times` 换成 Times）；三级衬线目录（`\setcounter{tocdepth}{2}` 改为两级）；`\ERNIEcaption{主要发现。}{补充说明。}` 加粗图注第一句，图表目录只列这一句 |
+| 论文跟随更新 | `python3 tools/sync_paper.py ../paper --check` 列出 `ernie.cls`、`ernie-kit.sty` 的差异，`--apply` 覆盖这两个文件，正文、插图和标识不动 |
 
 日期请自己写死。用 `\today` 的模板印出来的是 PDF 编译那天，而 arXiv 会重新编译：有篇报告 7 月提交，
 arXiv 上的 PDF 页眉却是 9 月的日期。

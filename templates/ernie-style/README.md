@@ -9,9 +9,9 @@
 </tr>
 </table>
 
-`ernie.cls` (personal edition, 2026-12-17): ERNIE technical reports and research papers, A4 single column, 11 pt body text, TeX Gyre Pagella by default (option `times` for Times). The report type has a standalone cover with an optional benchmark chart, a three-level serif contents page and back-references; the conference type starts on page 1. This is a personal optimisation of the ERNIE template; for the plain ERNIE 5.0 report cover see `variant-ernie.tex` in `qwen-style`. Colours, table marks, plot styles and contributor lists are in `ernie-kit.sty`, which also works inside ACL, ICLR and other conference templates. Licence: MIT. No ERNIE logo is included: put your own logo at `logos/ernie.pdf` (or `.png`), otherwise a `YOUR LOGO` box stands in for the wordmark and the cover watermark is omitted.
+`ernie.cls` (personal edition, 2026-12-17): ERNIE technical reports and research papers, A4 single column, 11 pt body text, TeX Gyre Pagella by default (option `times` for Times). The report type has a standalone cover with an optional benchmark chart, a three-level serif contents page and back-references; the conference type starts on page 1. This is a personal optimisation of the ERNIE template; for the plain ERNIE 5.0 report cover see `variant-ernie.tex` in `qwen-style`. Colours, table marks, plot styles and contributor lists are in `ernie-kit.sty`, which also works inside ACL, ICLR and other conference templates. Licence: MIT. No ERNIE logo is included: put your own logo at `logos/ernie.pdf` (or `.png`), otherwise a `YOUR LOGO` box stands in for the wordmark. `tools/sync_paper.py` copies the shared class and style files into a research paper that uses this template.
 
-`ernie.cls`（个人优化版，2026-12-17）：ERNIE 技术报告和研究论文的模板，A4 单栏、11 pt 正文，默认 10.3 pt TeX Gyre Pagella（`times` 选项切换为 Times）。`report` 类型有独立封面（可带榜单）、三级衬线目录和引用页码，`conference` 类型从第 1 页直接开始。本模板是在 ERNIE 模板基础上的个人优化版；只需要 ERNIE 5.0 报告的封面版式时，见 `qwen-style` 的 `variant-ernie.tex`。配色、表格标记、作图样式和贡献者名单在 `ernie-kit.sty`，后者也能在 ACL、ICLR 等会议模板里使用。许可：MIT。仓库不含 ERNIE 标识：把标识放成 `logos/ernie.pdf`（或 `.png`）就会使用它；没有时显示 YOUR LOGO 占位框，封面水印省略。
+`ernie.cls`（个人优化版，2026-12-17）：ERNIE 技术报告和研究论文的模板，A4 单栏、11 pt 正文，默认 10.3 pt TeX Gyre Pagella（`times` 选项切换为 Times）。`report` 类型有独立封面（可带榜单）、三级衬线目录和引用页码，`conference` 类型从第 1 页直接开始。本模板是在 ERNIE 模板基础上的个人优化版；只需要 ERNIE 5.0 报告的封面版式时，见 `qwen-style` 的 `variant-ernie.tex`。配色、表格标记、作图样式和贡献者名单在 `ernie-kit.sty`，后者也能在 ACL、ICLR 等会议模板里使用。许可：MIT。仓库不含 ERNIE 标识：把标识放成 `logos/ernie.pdf`（或 `.png`）就会使用它；没有时显示 YOUR LOGO 占位框。`tools/sync_paper.py` 可把公共的类文件和样式文件同步到使用本模板的研究论文。
 
 ## 使用指南
 
@@ -33,7 +33,7 @@
 | 目录 | 封面后自动生成三级目录 | 默认不生成 |
 | 参考文献 | 每条注明被引用的页码 | 不注明 |
 
-两种模式共用淡蓝色标题框、顶部红蓝细线和正文样式。主标题用 Source Sans 3 Bold，默认 22 pt，长标题自动缩至 20 或 19 pt。副标题用 Source Sans 3 Regular，字号为 15.5 pt。`toc`、`notoc`、`backrefs`、`nobackrefs` 可以分别控制目录和引用页码。
+两种模式共用淡蓝色标题框、顶部红蓝细线和正文样式。摘要区域右下角的浅色几何底纹随标题框高度自动定位。主标题用 Source Sans 3 Bold，默认 22 pt，长标题自动缩至 20 或 19 pt。副标题用 Source Sans 3 Regular，字号为 15.5 pt。`toc`、`notoc`、`backrefs`、`nobackrefs` 可以分别控制目录和引用页码。
 
 ### 技术报告目录
 
@@ -76,7 +76,7 @@
 - **Score** 为本模型得分。上方蓝条对应本模型，下方灰条对应该项得分最高的对照模型。每项至少填一个对照分数。
 - **Gap** 为本模型得分减去最佳对照得分，保留两位小数。**Rank** 为严格高于本模型的个数加一。同分并列，分母为该行参与比较的模型总数。
 - 同一张图使用统一的数值范围，分数越高越好。默认横轴从 0 到 100。千分制可写 `\ERNIEcoverbenchmarks[1000]`。按原始数值填写，省略百分号和千位分隔符。
-- 榜单下方的说明建议写清来源、日期与比较范围。右下角水印根据留白缩小或隐藏。如果摘要和榜单仍然放不下，模板会先收紧间距，再将榜单移至下一页。长榜单可挑选代表性项目放在封面，完整结果放在正文。
+- 榜单下方的说明建议写清来源、日期与比较范围。如果摘要和榜单无法在封面放下，模板会先收紧间距，再将榜单移至下一页。长榜单可挑选代表性项目放在封面，完整结果放在正文。
 
 ## 署名与合作标识
 
@@ -122,7 +122,7 @@
 | `date`、`version` | 报告封面右上或论文首页右下显示版本和日期。按实际情况填写，留空不显示。 |
 | `project-url`、`code-url` | 留空不显示。填写完整公开链接后，技术报告在摘要下方、研究论文在首页右下显示 Project page 和 Code。 |
 | `series`、`paper-type` | 未填写 `publication` 时，在相同位置显示系列和类型。留空不显示。 |
-| `motif` | 技术报告在右下角显示 ERNIE 水印，研究论文在标题框内显示几何底纹。`\ERNIEsetup{motif=false}` 可关闭装饰，保留淡蓝底色。 |
+| `motif` | 技术报告和研究论文在摘要区域右下角显示相同的几何底纹。`\ERNIEsetup{motif=false}` 可关闭装饰，保留淡蓝底色。 |
 | `intern-note` | 可替换默认的 Work done during an internship at Baidu. |
 
 ## 字体与宏包
@@ -133,7 +133,7 @@
 - 章节编号与正文左边缘对齐。一级、二级标题分别为 12.5 pt 和 10.8 pt 黑色粗体，图注与表题为 9.35 pt。正文链接用深蓝色 `#26476C`。
 - 引用默认是作者–年份格式。要数字格式，在导言区写 `\setcitestyle{numbers,square}`。不要再写 `\usepackage[...]{natbib}`，否则会报 option clash。
 - 链接颜色等设置用 `\hypersetup{...}` 修改，比如 `\hypersetup{hidelinks}`。不要再次加载 hyperref。
-- 本仓库不带 ERNIE 标识。把标识放成 `logos/ernie.pdf`（矢量，优先）或 `logos/ernie.png`，首页左上和封面水印就会使用它；两个文件都没有时显示 YOUR LOGO 占位框，封面右下角的水印省略。如要替换为矢量图，请保持原图的宽高比、留白和左侧立方体的位置，以便封面从中提取图形。
+- 本仓库不带 ERNIE 标识。把标识放成 `logos/ernie.pdf`（矢量，优先）或 `logos/ernie.png`，首页左上和报告封面就会使用它；两个文件都没有时显示 YOUR LOGO 占位框。如要替换为矢量图，请保持原图的宽高比、留白和左侧立方体的位置，以便封面从中提取图形。
 
 ## 复用排版组件
 
@@ -148,14 +148,27 @@
 
 ## 带结构标签的 PDF
 
-去掉 `main.tex` 或 `report.tex` 第一行 `\DocumentMetadata{...}` 前面的 `%`，生成的 PDF 会带上文档结构和语言标记，屏幕阅读器可以按标题、段落和表格朗读。技术报告仅为页首标识保留图像标签，右下角水印作为装饰跳过。不同 TeX 环境对标签的支持有差异，发布前请用目标环境编译并检查日志、目录和阅读顺序。
+去掉 `main.tex` 或 `report.tex` 第一行 `\DocumentMetadata{...}` 前面的 `%`，生成的 PDF 会带上文档结构和语言标记，屏幕阅读器可以按标题、段落和表格朗读。摘要区域的几何底纹仅作装饰，不参与朗读。不同 TeX 环境对标签的支持有差异，发布前请用目标环境编译并检查日志、目录和阅读顺序。
 
 ## 维护模板
 
 - 版式在 `ernie.cls` 中维护；配色、表格标记、作图样式和贡献者名单在 `ernie-kit.sty`，后者也提供图表说明命令，可在会议模板中单独使用。matplotlib 样式在 `ernie.mplstyle`。标题、元数据和个别设置放在所选主文件的导言区，署名放在对应的作者文件中。
 - 修改样式后，在本地运行 `python3 tools/check.py`。它会在临时目录里按 30 种配置各编译一次（两种文档类型、两种字体、联合署名、定理、algorithm2e、标题换行、长摘要、榜单并列名次与自定义量程、数字引用、两级和三级目录分页、图表目录与图注、带标签 PDF、样式手册、会议模板里单独用 `ernie-kit.sty` 等），有错误、溢出的行或未解析的引用就报 FAIL。再打开 `manual.tex` 的 PDF 看一遍首页标识与邮箱、内页页眉、表格底色和附录跳转。论文示例默认保留 `\input{authors}`。
-- 已复制的论文项目独立维护。需要同步新版样式时，在论文副本中比较并合并 `ernie.cls` 和 `ernie-kit.sty` 的变化，保留原文和作者设置，重新检查分页。
-- 从 v1（`ernie.sty`）升级：把 `\documentclass[11pt,a4paper]{article}` 和 `\usepackage{ernie}` 两行换成 `\documentclass{ernie}`，复制 `ernie.cls` 和 `ernie-kit.sty`，删掉旧的 `ernie.sty`。要继续使用 Times，可在文档类选项中加上 `times`。
+
+### 让研究论文跟随模板更新
+
+通用样式在本模板维护。研究论文使用 `\documentclass[conference]{ernie}`，项目内保留相同的 `ernie.cls` 和 `ernie-kit.sty`。模板目录里放了 `logos/ernie.pdf` 或 `logos/ernie.png` 时，标识也一同同步；没有时不改动论文里的标识。这样论文项目和 arXiv 源码包都能独立编译。作者、合作机构标识和单张表的列间距由论文项目维护。
+
+**首次迁移**时，将旧的 `\documentclass[11pt,a4paper]{article}` 和 `\usepackage{ernie}` 两行替换成 `\documentclass[conference]{ernie}`。如需保留旧样式中的论文专属命令，先将它们移到论文导言区，再移除 `ernie.sty`。技术报告使用 `\documentclass[report]{ernie}`。
+
+**后续更新**时，先拉取两个项目的最新版本。在模板项目根目录运行以下命令，将 `../paper` 换成研究论文的本地目录。
+
+```sh
+python3 tools/sync_paper.py ../paper --check
+python3 tools/sync_paper.py ../paper --apply
+```
+
+第一条命令只比较文件，有差异时列出文件名并返回 1。第二条会用模板中的版本覆盖有差异的公共文件，保留论文正文、参考文献、插图和合作方标识。工具只操作本地目录，不提交或推送。同步后，在论文目录运行 `latexmk -pdf main.tex`，检查分页和宽表，再提交论文项目。
 
 ## 发布前核对
 

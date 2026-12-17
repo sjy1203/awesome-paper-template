@@ -139,7 +139,9 @@ link colours `qslink` and `qsgray`.
 | Colours | `Deep`, `Accent`, `Azure`, `Vermilion`, `Cobalt` (in `ernie-kit.sty`) |
 | Metadata rows | `\ERNIEauthor[lead=..., corresponding=...]{Name}{1}`, `\ERNIEsetup{project-url=..., code-url=...}` |
 | Report cover | `\ERNIEsetup{date={4 February 2026}, version={v1}, report-logo=auto}`; `\ERNIEcoverbenchmarks{Model}{\ERNIEbenchmark{Task}{score}{peers}}{note}` adds the benchmark chart under the abstract |
+| Title panel motif | a faint geometric motif in the lower right of the abstract panel, the same on report covers and paper first pages; `\ERNIEsetup{motif=false}` keeps the plain blue panel |
 | Body, contents, captions | Pagella 10.3 pt by default (`times` for Times); three-level serif contents page (`\setcounter{tocdepth}{2}` for two levels); `\ERNIEcaption{lead}{detail}` bolds the first sentence of a caption, and the lists of figures and tables list only that |
+| Keep a paper in sync | `python3 tools/sync_paper.py ../paper --check` lists differences in `ernie.cls` and `ernie-kit.sty`; `--apply` copies them over and leaves the text, figures and logos alone |
 
 Write the date yourself. Templates that print `\today` show the day the PDF was compiled, and arXiv
 recompiles: one report on arXiv shows a September date on a paper submitted in July.

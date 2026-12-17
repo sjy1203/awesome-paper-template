@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ernie}[2026/12/17 v2.8 ERNIE technical reports and research papers]
+\ProvidesClass{ernie}[2026/12/17 v2.9 ERNIE technical reports and research papers]
 % Types:   report (default): cover page, contents page, back-references in the bibliography.
 %          conference: research papers and arXiv versions of conference papers; the text starts on page 1.
 % Options: pagella (default) or times body text; toc / notoc and backrefs / nobackrefs override the type;
@@ -7,7 +7,7 @@
 % Colours, table marks, plot styles and contributor lists are in ernie-kit.sty, which also works inside
 % conference templates.
 % The ERNIE wordmark is not included: put your own logo at logos/ernie.pdf (or .png); without one a
-% YOUR LOGO placeholder is shown and the report cover watermark is omitted.
+% YOUR LOGO placeholder is shown.
 \newif\ifernie@report
 \ernie@reporttrue
 \DeclareOption{report}{\ernie@reporttrue}
@@ -390,7 +390,7 @@
 \newsavebox{\erniewordmark}
 \newsavebox{\erniepartnerbox}
 % This repository ships no ERNIE logo. Put your own at logos/ernie.pdf (vector, preferred) or logos/ernie.png;
-% without one a YOUR LOGO box stands in for the wordmark and the cover watermark is left out.
+% without one a YOUR LOGO box stands in for the wordmark.
 \newif\ifernie@haslogo
 \def\ernie@logofile{}
 \newcommand{\ernie@placeholderlogo}{%
@@ -475,9 +475,36 @@
     \textcolor{Vermilion}{\rule{\dimexpr\titleinset+\wd\erniewordmark\relax}{2pt}}%
     \textcolor{Cobalt}{\rule{\dimexpr\linewidth+\titleinset-\wd\erniewordmark\relax}{2pt}}}\par
   \nointerlineskip}
-% Both front pages use the same inset, corner radius, background and top rule.
+% Anchor the motif to the shared panel. On a split cover, draw it only on
+% the final segment and clip it to that segment's height.
+\newcommand{\erniecorner}{%
+  \iferniemotif
+  \begin{pgfscope}
+    \pgftransformshift{\pgfpoint{\tcb@width}{0pt}}
+    \pgfpathrectangle{\pgfpoint{-168pt}{0pt}}{\pgfpoint{168pt}{\tcb@height}}
+    \pgfusepath{clip}
+    \pgfsetroundjoin
+    \pgfsetlinewidth{20pt}
+    \pgfsetstrokecolor{Azure!3!Mist}
+    \pgfpathmoveto{\pgfpoint{-123pt}{-20pt}}
+    \pgfpathlineto{\pgfpoint{-123pt}{79.5pt}}
+    \pgfpathlineto{\pgfpoint{-62pt}{114.5pt}}
+    \pgfpathlineto{\pgfpoint{25pt}{64.5pt}}
+    \pgfusepath{stroke}
+    \pgfsetstrokecolor{Azure!3.6!Mist}
+    \pgfpathmoveto{\pgfpoint{-70pt}{-12pt}}
+    \pgfpathlineto{\pgfpoint{-70pt}{40.5pt}}
+    \pgfpathlineto{\pgfpoint{14pt}{88.5pt}}
+    \pgfusepath{stroke}
+    \pgfsetfillcolor{Deep!4!Mist}
+    \pgfpathcircle{\pgfpoint{-70pt}{40.5pt}}{10.4pt}
+    \pgfusepath{fill}
+  \end{pgfscope}
+  \fi}
+
 \tcbset{ernie title/.style={
   skin=standard,colback=Mist,colframe=Mist,arc=5pt,boxrule=0pt,
+  overlay unbroken and last={\erniecorner},
   boxsep=0pt,left=\titleinset,right=\titleinset,
   width=\dimexpr\linewidth+2\titleinset\relax,enlarge left by=-\titleinset,enlarge right by=-\titleinset,
   before={\par\thispagestyle{#1}\vspace*{\dimexpr-\headheight-\headsep-15pt\relax}\brandrule\noindent},
@@ -636,25 +663,6 @@
   }
 \ExplSyntaxOff
 
-% Reuse the original symbol at low opacity. Reserve a gap below the panel
-% and scale the mark uniformly into the space left on this page.
-\newcommand{\ernie@coverart}{%
-  \iferniemotif\ifernie@haslogo
-    \@tempdima=\dimexpr\pagegoal-\pagetotal-34pt\relax
-    \ifdim\@tempdima>.36\textheight \@tempdima=.36\textheight\fi
-    \ifdim\@tempdima>50pt
-      \edef\ernie@markheight{\the\@tempdima}%
-      \vfill\nointerlineskip
-      \hbox to \linewidth{\hfil\ernie@decoration{%
-        % A tagged image box carries a unique content ID. Do not copy it twice.
-        \sbox{\erniewordmark}{\includegraphics[height=\ht\erniewordmark]{ernie}}%
-        \begin{pgfpicture}
-          \pgfsetfillopacity{.10}%
-          \pgftext[left,bottom]{\resizebox{!}{\ernie@markheight}{\ernie@symbol}}%
-        \end{pgfpicture}}\hskip-\titleinset}%
-    \fi
-  \fi\fi}
-
 \tcbuselibrary{breakable}
 \newbox\ernie@coverbody
 % Allow 32pt for the panel and 28pt above the chart. Shrink the three
@@ -684,7 +692,7 @@
       \unvbox\ernie@resultbox
     \else\box\ernie@resultbox\fi
   \fi
-  \ifnum\value{page}=1 \ernie@coverart\fi\clearpage}
+  \clearpage}
 \newenvironment{titlepanel}
   {\begin{tcolorbox}[ernie title=empty,breakable,top=20pt,bottom=20pt,
      after={\ernie@finishcover}]%
@@ -697,32 +705,8 @@
    \ernie@fitcover
    \end{tcolorbox}}
 \else
-\newcommand{\erniecorner}{%
-  \iferniemotif
-  \begin{pgfscope}
-    \pgftransformshift{\pgfpoint{\tcb@width}{0pt}}
-    \pgfpathrectangle{\pgfpoint{-168pt}{0pt}}{\pgfpoint{168pt}{162pt}}
-    \pgfusepath{clip}
-    \pgfsetroundjoin
-    \pgfsetlinewidth{20pt}
-    \pgfsetstrokecolor{Azure!3!Mist}
-    \pgfpathmoveto{\pgfpoint{-123pt}{-20pt}}
-    \pgfpathlineto{\pgfpoint{-123pt}{79.5pt}}
-    \pgfpathlineto{\pgfpoint{-62pt}{114.5pt}}
-    \pgfpathlineto{\pgfpoint{25pt}{64.5pt}}
-    \pgfusepath{stroke}
-    \pgfsetstrokecolor{Azure!3.6!Mist}
-    \pgfpathmoveto{\pgfpoint{-70pt}{-12pt}}
-    \pgfpathlineto{\pgfpoint{-70pt}{40.5pt}}
-    \pgfpathlineto{\pgfpoint{14pt}{88.5pt}}
-    \pgfusepath{stroke}
-    \pgfsetfillcolor{Deep!4!Mist}
-    \pgfpathcircle{\pgfpoint{-70pt}{40.5pt}}{10.4pt}
-    \pgfusepath{fill}
-  \end{pgfscope}
-  \fi}
 \newtcolorbox{titlepanel}{ernie title=opening,top=16pt,bottom=15pt,
-  overlay={\erniecorner},after={\par}}
+  after={\par}}
 \renewcommand{\maketitle}{%
   \noindent\makebox[\linewidth][l]{%
     \raisebox{-.5\height}{\usebox{\erniewordmark}}%

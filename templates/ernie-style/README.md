@@ -9,15 +9,13 @@
 </tr>
 </table>
 
-`ernie.cls` (personal edition, 2026-12-16): ERNIE technical reports and research papers, A4 single column, 11 pt.
-This is a personal optimisation of the ERNIE template; for the plain ERNIE 5.0 report cover see `variant-ernie.tex` in `qwen-style`.
-Two document types: `report` (default: cover page with an optional benchmark chart, contents page, back-references) and `conference` (text starts on page 1, no contents page). Times body text (option `pagella` for Palatino). Colours, table marks, plot styles and contributor lists are in `ernie-kit.sty`, which also works inside ACL, ICLR and other conference templates. Licence: MIT. No ERNIE logo is included: put your own logo at `logos/ernie.pdf` (or `.png`), otherwise a `YOUR LOGO` box stands in for the wordmark and the cover watermark is omitted.
+`ernie.cls` (personal edition, 2026-12-17): ERNIE technical reports and research papers, A4 single column, 11 pt body text, TeX Gyre Pagella by default (option `times` for Times). The report type has a standalone cover with an optional benchmark chart, a three-level serif contents page and back-references; the conference type starts on page 1. This is a personal optimisation of the ERNIE template; for the plain ERNIE 5.0 report cover see `variant-ernie.tex` in `qwen-style`. Colours, table marks, plot styles and contributor lists are in `ernie-kit.sty`, which also works inside ACL, ICLR and other conference templates. Licence: MIT. No ERNIE logo is included: put your own logo at `logos/ernie.pdf` (or `.png`), otherwise a `YOUR LOGO` box stands in for the wordmark and the cover watermark is omitted.
 
-`ernie.cls`（个人优化版，2026-12-16）：ERNIE 技术报告和研究论文的模板，A4 单栏、11 pt 正文。本模板是在 ERNIE 模板基础上的个人优化版；只需要 ERNIE 5.0 报告的封面版式时，见 `qwen-style` 的 `variant-ernie.tex`。`report` 类型（默认）有独立封面（可带榜单）、目录和引用页码，`conference` 类型从第 1 页直接开始。配色、表格标记、作图样式和贡献者名单在 `ernie-kit.sty`，后者也能在 ACL、ICLR 等会议模板里使用。许可：MIT。仓库不含 ERNIE 标识：把标识放成 `logos/ernie.pdf`（或 `.png`）就会使用它；没有时显示 YOUR LOGO 占位框，封面水印省略。
+`ernie.cls`（个人优化版，2026-12-17）：ERNIE 技术报告和研究论文的模板，A4 单栏、11 pt 正文，默认 10.3 pt TeX Gyre Pagella（`times` 选项切换为 Times）。`report` 类型有独立封面（可带榜单）、三级衬线目录和引用页码，`conference` 类型从第 1 页直接开始。本模板是在 ERNIE 模板基础上的个人优化版；只需要 ERNIE 5.0 报告的封面版式时，见 `qwen-style` 的 `variant-ernie.tex`。配色、表格标记、作图样式和贡献者名单在 `ernie-kit.sty`，后者也能在 ACL、ICLR 等会议模板里使用。许可：MIT。仓库不含 ERNIE 标识：把标识放成 `logos/ernie.pdf`（或 `.png`）就会使用它；没有时显示 YOUR LOGO 占位框，封面水印省略。
 
 ## 使用指南
 
-本模板用于英文技术报告和研究论文，采用 A4 单栏、11 pt 正文。复制 Overleaf 项目后，根据用途选择主文件，用 **pdfLaTeX** 编译。项目保留 `report.tex` 作为技术报告示例、`main.tex` 作为研究论文示例。
+本模板用于英文技术报告和研究论文，采用 A4 单栏，正文为 10.3 pt TeX Gyre Pagella。复制 Overleaf 项目后，根据用途选择主文件，用 **pdfLaTeX** 编译。项目保留 `report.tex` 作为技术报告示例、`main.tex` 作为研究论文示例。
 
 | 主文件 | 用途 | 本地编译 |
 | --- | --- | --- |
@@ -32,10 +30,20 @@ Two document types: `report` (default: cover page with an optional benchmark cha
 | 声明 | `\documentclass[report]{ernie}` 或 `\documentclass{ernie}` | `\documentclass[conference]{ernie}` |
 | 首页 | 独立封面，封面计入页数但不印页码 | 紧凑标题区，摘要下方直接接正文 |
 | 标识 | 标题以 ERNIE 开头时仅显示立方体图形，其他标题显示完整标识 | 保留完整 ERNIE 标识 |
-| 目录 | 封面后自动生成 | 默认不生成 |
+| 目录 | 封面后自动生成三级目录 | 默认不生成 |
 | 参考文献 | 每条注明被引用的页码 | 不注明 |
 
-两种模式共用淡蓝色标题框、顶部红蓝细线和正文样式。主标题用 Source Sans 3 Bold，默认 22 pt，长标题自动缩至 20 或 19 pt。副标题用 Source Sans 3 Regular，字号为 15.5 pt。`toc`、`notoc`、`backrefs`、`nobackrefs` 可以分别控制目录和引用页码。`\documentclass[report,notoc]{ernie}` 保留独立封面，下一页直接进入正文。
+两种模式共用淡蓝色标题框、顶部红蓝细线和正文样式。主标题用 Source Sans 3 Bold，默认 22 pt，长标题自动缩至 20 或 19 pt。副标题用 Source Sans 3 Regular，字号为 15.5 pt。`toc`、`notoc`、`backrefs`、`nobackrefs` 可以分别控制目录和引用页码。
+
+### 技术报告目录
+
+目录沿用正文的衬线字体。一级标题为 10.8 pt 黑色粗体，二、三级标题分别为 10.3 pt 和 10 pt。下两级用灰色点线连接标题与页码。标题和页码都可以点击，长标题换行后与标题首字对齐。附录沿用 A、B 等编号。
+
+- 默认显示三级。若只想在目录页展示两级，可在导言区加入 `\setcounter{tocdepth}{2}`。PDF 书签仍保留三级。
+- 短稿可用 `\documentclass[report,notoc]{ernie}` 省去目录页，PDF 书签仍保留三级。研究论文默认不生成目录，使用 `\documentclass[conference,toc]{ernie}` 可以开启。
+- 样式已内置在 `ernie.cls` 中。用过试排包的项目请移除 `\usepackage[mono]{ernie-contents}`。本地编译时运行 `latexmk -pdf report.tex`，让目录与正文页码同步。
+
+### 填写示例
 
 **技术报告**在 `report.tex` 中填写标题、团队、日期和摘要。首个英文冒号加空格分隔主副标题。封面省略分隔冒号，PDF 属性保留完整标题。
 
@@ -120,9 +128,9 @@ Two document types: `report` (default: cover page with an optional benchmark cha
 ## 字体与宏包
 
 - 研究论文和技术报告的内页页眉统一使用 8.5 pt XCharter Roman，文字为深灰蓝 `#3F4B59`，下方为 0.4 pt 浅蓝细线 `#C8D7E8`。页眉过长时可用 `running-title` 指定短标题。未安装 XCharter 时，页眉沿用正文字体。
-- 正文默认用 Times，标题、图表标签和署名用 Source Sans。11 pt 正文每行约 104 个字符，和多数大模型技术报告相当（文心 5.0 约 102，Qwen3 约 100，Llama 3 约 105）。想用 Palatino，写 `\documentclass[pagella]{ernie}`，每行约 94 个字符。
+- 正文默认使用 TeX Gyre Pagella，字号 10.3 pt，基线距离 12.4 pt，段间距 4.4 pt。需要 Times 时可用 `\documentclass[report,times]{ernie}` 或 `\documentclass[conference,times]{ernie}`。两种选项均保留原有的封面字体和 newtx 数学字体。
 - 模板已加载 amsmath、amsthm、booktabs、caption、float、natbib、hyperref 和 multicol，不必重复加载。定理环境可以直接用 `\newtheorem` 定义。
-- 章节编号挂在左边距里，标题和正文从同一条竖线开始。
+- 章节编号与正文左边缘对齐。一级、二级标题分别为 12.5 pt 和 10.8 pt 黑色粗体，图注与表题为 9.35 pt。正文链接用深蓝色 `#26476C`。
 - 引用默认是作者–年份格式。要数字格式，在导言区写 `\setcitestyle{numbers,square}`。不要再写 `\usepackage[...]{natbib}`，否则会报 option clash。
 - 链接颜色等设置用 `\hypersetup{...}` 修改，比如 `\hypersetup{hidelinks}`。不要再次加载 hyperref。
 - 本仓库不带 ERNIE 标识。把标识放成 `logos/ernie.pdf`（矢量，优先）或 `logos/ernie.png`，首页左上和封面水印就会使用它；两个文件都没有时显示 YOUR LOGO 占位框，封面右下角的水印省略。如要替换为矢量图，请保持原图的宽高比、留白和左侧立方体的位置，以便封面从中提取图形。
@@ -131,10 +139,11 @@ Two document types: `report` (default: cover page with an optional benchmark cha
 
 - 一级表头用 `\thd{...}`，二级用 `\subhead{...}`，密集表格可用 `\smallhead{...}`。数字保留衬线体。
 - 结果表格：`\best{...}` 标最好的分数（加粗），`\second{...}` 标第二（下划线），行首写 `\ernierow` 给本文模型那一行加底色，`\up{2.3}` 和 `\down{0.4}` 在分数后面标出相对基线的升降。其他重点行仍可用 `\rowcolor{pcoolL}` 或 `\rowcolor{pwarmL}`。
-- 作图：加载 `pgfplots` 后，坐标轴选项里写 `ernie`（折线图）或 `ernie bars`（柱状图），配色、字号和网格就和正文一致。第一组数据用品牌蓝，其余模型用灰色。matplotlib 用 `plt.style.use("ernie.mplstyle")`，颜色顺序相同，默认图宽等于正文宽，并且嵌入 TrueType 字体，会议的格式检查不会因为 Type 3 字体报错。颜色名见样式手册第 3 页。
-- 表题在表格上方，图注在插图下方。可将论文插图放入 `figures/`，通过 `\includegraphics[width=\linewidth]{figure.pdf}` 插入。模板自带 `algorithm` 浮动体，有标题和横线样式。在导言区加载 `algorithm`（常配合 `algpseudocode`）时会自动套用这套样式；加载 `algorithm2e` 时保留它自己的环境。要让其他宏包定义 `algorithm`，写 `\documentclass[noalgorithm]{ernie}`。
-- 贡献者名单：`\ERNIEcontributorgroup{Core Contributors}{Name One, Name Two, ...}` 按角色分组，组内按姓（名字的最后一个词）自动排序；加 `[nosort]` 保持原顺序。`\ERNIEcontributors[3]` 按三栏排出所有分组。
-- `contributions` 提供带圈序号的短列表。`appendixguide` 每行三列，`\appentry{标签}{短标题}` 自动填入小节号、页码和链接。用 `&` 分列，末行不足三列时留空相应单元格。
+- 作图：加载 `pgfplots` 后，坐标轴选项里写 `ernie`（折线图）或 `ernie bars`（柱状图），配色、字号和网格就和正文一致。第一组数据用品牌蓝，其余模型用灰色。matplotlib 用 `plt.style.use("ernie.mplstyle")`，颜色顺序相同，默认图宽等于正文宽，并且嵌入 TrueType 字体，会议的格式检查不会因为 Type 3 字体报错。颜色名见样式手册第 3 节。
+- 表题放在表格上方，图注放在插图下方。`\ERNIEcaption{主要发现。}{补充说明。}` 将第一句加粗，第二部分用常规字重。图表目录只列第一部分。第二部分可以留空 `{}`，也可以继续使用原生 `\caption`。
+- 可将论文插图放入 `figures/`，通过 `\includegraphics[width=\linewidth]{figure.pdf}` 插入。模板自带 `algorithm` 浮动体，有标题和横线样式。在导言区加载 `algorithm`（常配合 `algpseudocode`）时会自动套用这套样式；加载 `algorithm2e` 时保留它自己的环境。要让其他宏包定义 `algorithm`，写 `\documentclass[noalgorithm]{ernie}`。
+- 贡献者名单使用黑色衬线粗体作分组标题。用 `\ERNIEcontributorgroup{Core Contributors}{Name One, Name Two, ...}` 按角色分组，组内按姓（名字的最后一个词）自动排序；加 `[nosort]` 保持原顺序。`\ERNIEcontributors[3]` 按三栏排出所有分组。
+- `contributions` 提供带阿拉伯数字编号的短列表。`appendixguide` 采用黑色衬线体，每行三列，`\appentry{标签}{短标题}` 自动填入小节号、页码和链接。用 `&` 分列，末行不足三列时留空相应单元格。
 - 已加载 `natbib`。如果使用 BibTeX，请添加 `references.bib`，启用 `main.tex` 末尾的 `\bibliographystyle{plainnat}` 和 `\bibliography{references}`，以 `\citet{key}` 或 `\citep{key}` 引用文献。手写 `thebibliography` 时，条目之间要空一行，否则“被引用页码”无法识别条目结尾。
 
 ## 带结构标签的 PDF
@@ -143,10 +152,10 @@ Two document types: `report` (default: cover page with an optional benchmark cha
 
 ## 维护模板
 
-- 版式在 `ernie.cls` 中维护；配色、表格标记、作图样式和贡献者名单在 `ernie-kit.sty`，后者也给会议模板用。matplotlib 样式在 `ernie.mplstyle`。标题、元数据和个别设置放在所选主文件的导言区，署名放在对应的作者文件中。
-- 修改样式后，在本地运行 `python3 tools/check.py`。它会在临时目录里按 26 种配置各编译一次（两种文档类型、两种字体、联合署名、定理、algorithm2e、标题换行、长摘要、榜单并列名次与自定义量程、数字引用、带标签 PDF、样式手册、会议模板里单独用 `ernie-kit.sty` 等），有错误、溢出的行或未解析的引用就报 FAIL。再打开 `manual.tex` 的 PDF 看一遍首页标识与邮箱、内页页眉、表格底色和附录跳转。论文示例默认保留 `\input{authors}`。
+- 版式在 `ernie.cls` 中维护；配色、表格标记、作图样式和贡献者名单在 `ernie-kit.sty`，后者也提供图表说明命令，可在会议模板中单独使用。matplotlib 样式在 `ernie.mplstyle`。标题、元数据和个别设置放在所选主文件的导言区，署名放在对应的作者文件中。
+- 修改样式后，在本地运行 `python3 tools/check.py`。它会在临时目录里按 30 种配置各编译一次（两种文档类型、两种字体、联合署名、定理、algorithm2e、标题换行、长摘要、榜单并列名次与自定义量程、数字引用、两级和三级目录分页、图表目录与图注、带标签 PDF、样式手册、会议模板里单独用 `ernie-kit.sty` 等），有错误、溢出的行或未解析的引用就报 FAIL。再打开 `manual.tex` 的 PDF 看一遍首页标识与邮箱、内页页眉、表格底色和附录跳转。论文示例默认保留 `\input{authors}`。
 - 已复制的论文项目独立维护。需要同步新版样式时，在论文副本中比较并合并 `ernie.cls` 和 `ernie-kit.sty` 的变化，保留原文和作者设置，重新检查分页。
-- 从 v1（`ernie.sty`）升级：把 `\documentclass[11pt,a4paper]{article}` 和 `\usepackage{ernie}` 两行换成 `\documentclass{ernie}`，复制 `ernie.cls` 和 `ernie-kit.sty`，删掉旧的 `ernie.sty`。原来的 `\usepackage[times]{ernie}` 不用再写，Times 已是默认。
+- 从 v1（`ernie.sty`）升级：把 `\documentclass[11pt,a4paper]{article}` 和 `\usepackage{ernie}` 两行换成 `\documentclass{ernie}`，复制 `ernie.cls` 和 `ernie-kit.sty`，删掉旧的 `ernie.sty`。要继续使用 Times，可在文档类选项中加上 `times`。
 
 ## 发布前核对
 

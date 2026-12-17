@@ -1,8 +1,8 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ernie}[2026/12/16 v2.5 ERNIE technical reports and research papers]
+\ProvidesClass{ernie}[2026/12/17 v2.8 ERNIE technical reports and research papers]
 % Types:   report (default): cover page, contents page, back-references in the bibliography.
 %          conference: research papers and arXiv versions of conference papers; the text starts on page 1.
-% Options: times (default) or pagella body text; toc / notoc and backrefs / nobackrefs override the type;
+% Options: pagella (default) or times body text; toc / notoc and backrefs / nobackrefs override the type;
 %          noalgorithm leaves the algorithm float to another package.
 % Colours, table marks, plot styles and contributor lists are in ernie-kit.sty, which also works inside
 % conference templates.
@@ -13,7 +13,7 @@
 \DeclareOption{report}{\ernie@reporttrue}
 % (not "paper": geometry would read a global option of that name as its paper key)
 \DeclareOption{conference}{\ernie@reportfalse}
-\def\ernie@font{times}
+\def\ernie@font{pagella}
 \DeclareOption{times}{\def\ernie@font{times}}
 \DeclareOption{pagella}{\def\ernie@font{pagella}}
 \let\ernie@toc\@empty
@@ -34,21 +34,13 @@
 \RequirePackage[a4paper,left=25mm,right=25mm,top=26mm,bottom=24mm,headheight=15pt,headsep=19pt,footskip=31pt]{geometry}
 \RequirePackage[table]{xcolor}
 \RequirePackage[T1]{fontenc}
-\ifx\ernie@font\ernie@times
-  \RequirePackage{newtxtext}
-\else
-  \RequirePackage{newpxtext}
-\fi
+% Keep the original Times cover and math. The body selects Pagella via T1/qpl.
+\RequirePackage{newtxtext}
 \IfFileExists{sourcesans.sty}
   {\RequirePackage[scaled=1.01]{sourcesans}}
   {\RequirePackage[scaled=1.01]{sourcesanspro}}
-% amsthm has to come before newtxmath and newpxmath, which also define \openbox
-\RequirePackage{amsmath,amsthm}
-\ifx\ernie@font\ernie@times
-  \RequirePackage{newtxmath}
-\else
-  \RequirePackage{newpxmath}
-\fi
+% Load amsthm before newtxmath; both provide \openbox.
+\RequirePackage{amsmath,amsthm,newtxmath}
 \RequirePackage{microtype}
 \RequirePackage{array,booktabs}
 \RequirePackage{float,caption}
@@ -102,10 +94,10 @@
 \setcitestyle{aysep={,},citesep={;},yysep={;}}
 \setlength{\bibsep}{5pt plus 1pt minus 1pt}
 \setlength{\bibhang}{1.4em}
-\renewcommand{\bibfont}{\fontsize{9.9}{12.5}\selectfont}
+\renewcommand{\bibfont}{\fontsize{10}{12.5}\selectfont}
 \renewcommand{\bibsection}{\section*{References}\pdfbookmark[1]{References}{refs}}
 
-\ifx\ernie@font\ernie@times\linespread{1.035}\else\linespread{1.05}\fi
+\linespread{1.035}
 \raggedbottom
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4.4pt plus .8pt minus .5pt}
@@ -127,36 +119,94 @@
 \setcounter{bottomnumber}{2}
 \setcounter{totalnumber}{4}
 
-% Headings use the kernel's \@startsection (works with tagged PDF); numbers hang in the left margin
-\renewcommand\section{\@startsection{section}{1}{\z@}{12pt plus 3pt minus 2pt}{3pt}%
-  {\sffamily\bfseries\fontsize{16.3}{19.4}\selectfont\color{Deep}}}
-\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{8pt plus 2pt minus 1pt}{1.5pt}%
-  {\sffamily\bfseries\fontsize{12.7}{15.4}\selectfont\color{Deep}}}
-\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{7pt plus 2pt}{.1pt}%
-  {\sffamily\bfseries\fontsize{11.5}{13.5}\selectfont\color{Deep}}}
-\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{2pt plus 1pt}{-.55em}{\normalfont\bfseries\color{Deep}}}
-\renewcommand\@seccntformat[1]{%
-  \ifcsname ernie@num@#1\endcsname\csname ernie@num@#1\endcsname\else\csname the#1\endcsname\quad\fi}
-\def\ernie@num@section{\llap{\textcolor{Accent}{\thesection}\hspace{.64em}}}
-\def\ernie@num@subsection{\llap{\textcolor{Accent}{\thesubsection}\hspace{.66em}}}
-\def\ernie@num@subsubsection{\llap{\thesubsubsection\hspace{.5em}}}
+% Body typography is independent of the masthead and the benchmark cover.
+\definecolor{ernieBodyRef}{HTML}{26476C}
+\definecolor{ernieBodyRule}{HTML}{363C44}
+\hypersetup{linkcolor=ernieBodyRef,citecolor=ernieBodyRef,urlcolor=ernieBodyRef}
+\newcommand{\ernie@normal}{%
+  \@setfontsize\normalsize{10.3}{12.4}%
+  \abovedisplayskip 9pt plus 2pt minus 4pt\belowdisplayskip\abovedisplayskip
+  \abovedisplayshortskip 2pt plus 2pt\belowdisplayshortskip 5pt plus 2pt minus 2pt
+  \let\@listi\@listI}
+\newcommand{\ernie@small}{%
+  \ernie@frontsmall
+  \@setfontsize\small{9.35}{11.4}}
+\newcommand{\ernie@fronttype}{%
+  \let\rmdefault\ernie@frontrm
+  \let\bfdefault\ernie@frontbf
+  \let\normalsize\ernie@frontnormal
+  \let\small\ernie@frontsmall
+  \linespread{1.035}\normalfont\normalsize
+  \setlength{\parskip}{4.4pt}%
+  \hypersetup{linkcolor=Reference,citecolor=Reference,urlcolor=Azure}}
+\AddToHook{begindocument/end}{%
+  \let\ernie@frontrm\rmdefault
+  \let\ernie@frontbf\bfdefault
+  \let\ernie@frontnormal\normalsize
+  \let\ernie@frontsmall\small
+  \ifx\ernie@font\ernie@times\else
+    \renewcommand{\rmdefault}{qpl}%
+  \fi
+  \renewcommand{\bfdefault}{b}%
+  \let\normalsize\ernie@normal
+  \let\small\ernie@small
+  \linespread{1}\normalfont\normalsize
+  \setlength{\parskip}{4.4pt plus .45pt minus .35pt}}
+\AddToHook{env/titlepanel/begin}{\ernie@fronttype}
 
-% Contents page (type report, or option toc): set right after the title panel, on its own page
-\setcounter{tocdepth}{2}
-\renewcommand\numberline[1]{\hb@xt@\@tempdima{\textcolor{Accent}{#1}\hfil}}
-\newcommand\ernie@tocline[6]{% indent, number width, before space, font, title, page
-  \addvspace{#3}%
-  {\leftskip#1\relax\rightskip\@tocrmarg\parfillskip-\rightskip\parindent#1\relax
-   \interlinepenalty\@M\leavevmode\@tempdima#2\relax\advance\leftskip\@tempdima\null\nobreak\hskip-\leftskip
-   {#4#5}\nobreak\hfill\nobreak\hb@xt@\@pnumwidth{\hfil#4\mdseries\color{Slate}#6}\par}}
-\renewcommand*\l@section[2]{\ifnum\c@tocdepth>\z@\addpenalty\@secpenalty
-  \ernie@tocline{0pt}{2.1em}{7pt plus 2pt}{\sffamily\bfseries\fontsize{11}{14}\selectfont\color{Deep}}{#1}{#2}\fi}
-\renewcommand*\l@subsection[2]{\ifnum\c@tocdepth>\@ne
-  \ernie@tocline{2.1em}{2.6em}{1.5pt}{\fontsize{10.4}{13.2}\selectfont\color{black!86}}{#1}{#2}\fi}
-\newcommand\ernie@tocappendix{\par\addvspace{13pt plus 2pt}%
-  {\sffamily\bfseries\fontsize{8.8}{11}\selectfont\color{Slate}APPENDIX\par}\vskip 1pt}
+% Use the kernel sectioning commands for labelled and tagged documents.
+\renewcommand\@seccntformat[1]{\csname the#1\endcsname\hspace{.7em}}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-11pt plus -2pt minus -2pt}{3pt}%
+  {\normalfont\bfseries\fontsize{12.5}{16}\selectfont\color{black}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-8pt plus -2pt}{2pt}%
+  {\normalfont\bfseries\fontsize{10.8}{14}\selectfont\color{black}}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-7pt plus -2pt}{1pt}%
+  {\normalfont\bfseries\fontsize{10.3}{13.3}\selectfont\color{black}}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{-2pt plus -1pt}{-.5em}%
+  {\normalfont\bfseries\color{black}}}
+
+% The automatic contents page follows the title panel. Only its links are black.
+\if1\ernie@toc
+  \setcounter{tocdepth}{3}
+  \hypersetup{bookmarksdepth=3}
+\else
+  \setcounter{tocdepth}{2}
+  \ifernie@report\hypersetup{bookmarksdepth=3}\fi
+\fi
+\newcommand\ernie@tocline[7]{% level, indent, number width, gap, type, title, page
+  \ifnum\c@tocdepth<#1\relax\else
+    \ifnum#1=1\relax\addpenalty\@secpenalty\Needspace{2.8\baselineskip}\fi
+    \par\addvspace{#4}%
+    \begingroup
+      \normalfont#5\selectfont
+      \leftskip#2\relax\rightskip 2.65em plus 2em\relax
+      \parfillskip-2.65em\relax\interlinepenalty\@M\hyphenpenalty\@M
+      \@tempdima#3\relax\advance\leftskip\@tempdima
+      \leavevmode\null\nobreak\hskip-\@tempdima
+      {#6}\nobreak\hskip.55em\relax
+      \ifnum#1=1\relax\hfill\else
+        {\color{black!65}\leaders\hbox to .56em{\hss.\hss}\hfill}%
+      \fi
+      \nobreak\hb@xt@1.7em{\hfil#7}\par
+    \endgroup
+  \fi}
+\newcommand\ernie@tocappendix{\par\addvspace{12pt}\penalty\@M}
 \g@addto@macro\appendix{\addtocontents{toc}{\protect\ernie@tocappendix}}
-\newcommand\ernie@contents{\pdfbookmark[1]{\contentsname}{ernie-contents}\tableofcontents}
+\newcommand\ernie@contents{%
+  \begingroup
+    \normalfont\normalsize\color{black}\parskip\z@\parindent\z@
+    \hypersetup{linktoc=all,linkcolor=black}%
+    \renewcommand\numberline[1]{\hb@xt@\@tempdima{##1\hfil}}%
+    \renewcommand*\l@section[2]{%
+      \ernie@tocline{1}{0pt}{1.85em}{8.4pt}{\fontsize{10.8}{14}\bfseries}{##1}{##2}}%
+    \renewcommand*\l@subsection[2]{%
+      \ernie@tocline{2}{19.6pt}{2.85em}{3pt}{\fontsize{10.3}{13.3}}{##1}{##2}}%
+    \renewcommand*\l@subsubsection[2]{%
+      \ernie@tocline{3}{47.6pt}{3.45em}{2.45pt}{\fontsize{10}{13}}{##1}{##2}}%
+    \renewcommand\section{\@startsection{section}{1}{\z@}{-10pt}{6pt}%
+      {\normalfont\bfseries\fontsize{14}{17}\selectfont\color{black}}}%
+    \pdfbookmark[1]{\contentsname}{ernie-contents}\tableofcontents
+  \endgroup}
 \if1\ernie@toc\AddToHook{env/titlepanel/after}{\clearpage\ernie@contents\clearpage}\fi
 
 % Back-references (type report, or option backrefs): "Cited on pages 3 and 7." after each reference
@@ -168,30 +218,30 @@
     \renewcommand*{\backreftwosep}{ and~}\renewcommand*{\backreflastsep}{, and~}}
 \fi
 \newenvironment{contributions}
-  {\fontsize{10.45}{13.2}\selectfont\begin{list}{\textcolor{Accent}{\ding{\numexpr171+\value{enumi}\relax}}}{%
-    \usecounter{enumi}\setlength{\leftmargin}{1.40em}\setlength{\labelwidth}{1em}%
-    \setlength{\labelsep}{.40em}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}%
-    \setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}}}
-  {\end{list}}
+  {\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}}
+  {\end{enumerate}}
 
+% Keep the standalone ernie-kit styling independent of the document class.
+\renewcommand{\thd}[1]{{\rmfamily\bfseries\color{black}#1}}
+\renewcommand{\subhead}[1]{{\rmfamily\mdseries\color{black}#1}}
 
 \newcommand{\appentry}[2]{%
   \hyperref[#1]{\makebox[\linewidth][l]{%
-    \makebox[2.48em][l]{\textcolor{Accent}{\bfseries\ref*{#1}}}%
-    \textcolor{Deep}{#2}\hfill\textcolor{Slate}{\pageref*{#1}}}}}
+    \color{black}\makebox[2.48em][l]{\bfseries\ref*{#1}}%
+    #2\hfill\pageref*{#1}}}}
 \newenvironment{appendixguide}
-  {\par\begingroup\sffamily\fontsize{9}{11.2}\selectfont
+  {\par\begingroup\rmfamily\fontsize{9}{11.2}\selectfont
    \setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.14}%
-   \arrayrulecolor{Hairline}\noindent
+   \arrayrulecolor{black!55}\noindent
    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.309\linewidth}p{.309\linewidth}p{.309\linewidth}@{}}
    \toprule[.55pt]}
-  {\bottomrule[.55pt]\end{tabular*}\par\arrayrulecolor{Deep!67}\endgroup}
+  {\bottomrule[.55pt]\end{tabular*}\par\arrayrulecolor{ernieBodyRule}\endgroup}
 
 \newcommand{\fs@erniealgorithm}{%
   \fs@ruled
-  \def\@fs@pre{{\color{Slate!80}\hrule height .55pt}\kern 3.5pt}%
-  \def\@fs@mid{\kern 3pt{\color{Hairline}\hrule height .42pt}\kern 3pt}%
-  \def\@fs@post{\kern 3pt{\color{Slate!80}\hrule height .55pt}}}
+  \def\@fs@pre{{\color{ernieBodyRule}\hrule height .55pt}\kern 3.5pt}%
+  \def\@fs@mid{\kern 3pt{\color{black!52}\hrule height .42pt}\kern 3pt}%
+  \def\@fs@post{\kern 3pt{\color{ernieBodyRule}\hrule height .55pt}}}
 % The algorithm float is set up at \begin{document}, so packages loaded after ernie are seen:
 % algorithm2e keeps its own environment, algorithm.sty gets the ERNIE rules.
 \AtBeginDocument{%
@@ -200,17 +250,17 @@
       {\floatstyle{erniealgorithm}\newfloat{algorithm}{tbp}{loa}\floatname{algorithm}{Algorithm}}
       {\@ifpackageloaded{algorithm}{\floatstyle{erniealgorithm}\restylefloat{algorithm}}{}}%
     \floatstyle{plain}%
-    \captionsetup*[algorithm]{position=top,font=detail,labelfont=brand,labelsep=quad}%
+    \captionsetup*[algorithm]{position=top,font=detail,labelfont=brand,labelsep=colon}%
     \providecommand*{\algorithmautorefname}{Algorithm}}\fi}
-\DeclareCaptionFont{detail}{\fontsize{9.7}{12.2}\selectfont}
-\DeclareCaptionFont{brand}{\sffamily\bfseries\color{Accent}}
-\captionsetup{font=detail,labelfont=brand,labelsep=quad,skip=6pt,singlelinecheck=false}
+\DeclareCaptionFont{detail}{\fontsize{9.35}{11.4}\selectfont}
+\DeclareCaptionFont{brand}{\rmfamily\bfseries\color{black}}
+\captionsetup{font=detail,labelfont=brand,labelsep=colon,skip=5pt,singlelinecheck=false}
 \captionsetup[table]{position=top}
 \captionsetup[figure]{position=bottom}
 \renewcommand{\arraystretch}{1.12}
-\arrayrulecolor{Deep!67}
+\arrayrulecolor{ernieBodyRule}
 \setlength{\heavyrulewidth}{.8pt}
-\setlength{\lightrulewidth}{.42pt}
+\setlength{\lightrulewidth}{.43pt}
 \setlength{\cmidrulewidth}{.37pt}
 
 \newcommand{\inst}[1]{\textcolor{Azure}{\textsuperscript{\bfseries #1}}\,}

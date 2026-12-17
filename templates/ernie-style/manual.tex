@@ -7,7 +7,7 @@
 
 \title{ERNIE Template Style Manual: Components and conventions}
 \ERNIEsetup{
-  date={December 2026}, version={v2.5},
+  date={December 2026}, version={v2.8},
   subject={Style manual of the ERNIE LaTeX template},
   keywords={LaTeX template, technical report, style manual}
 }
@@ -31,7 +31,8 @@ The class has two document types. A \emph{report} opens with a cover page and a 
 after each reference, the pages that cite it. A \emph{conference} paper starts the text on the first page,
 for research papers and for the arXiv version of a paper accepted at ACL, ICLR or a similar venue.
 \begin{table}[H]
-\caption{Class options. Write them as \texttt{\textbackslash documentclass[conference,pagella]\{ernie\}}.}
+\ERNIEcaption{Class options.}
+  {For example, use \texttt{\textbackslash documentclass[conference,pagella]\{ernie\}} for a research paper.}
 \label{tab:options}
 \centering
 \begin{tabular}{@{}w{l}{.28\linewidth}w{l}{.66\linewidth}@{}}
@@ -40,13 +41,19 @@ for research papers and for the arXiv version of a paper accepted at ACL, ICLR o
 \midrule
 \texttt{report} & Default. Cover page, contents page, back-references.\\
 \texttt{conference} & Text starts on page 1; no contents page and no back-references.\\
-\texttt{times}, \texttt{pagella} & Body text in Times (default) or Palatino.\\
+\texttt{times}, \texttt{pagella} & Body text in Times or Pagella (default).\\
 \texttt{toc}, \texttt{notoc} & Add or drop the contents page, whatever the type.\\
 \texttt{backrefs}, \texttt{nobackrefs} & Add or drop the ``Cited on page'' lines.\\
 \texttt{noalgorithm} & Leave the \texttt{algorithm} float to another package.\\
 \bottomrule
 \end{tabular}
 \end{table}
+\paragraph{Contents.}
+The contents page lists three levels. Both titles and page numbers are clickable.
+Use \verb|\setcounter{tocdepth}{2}| to show only sections and subsections and keep all three levels in the
+PDF bookmarks. For a short report, \verb|\documentclass[report,notoc]{ernie}| puts the text directly
+after the cover.
+
 \paragraph{First-page titles.}
 Papers and reports use 22\,pt Source Sans 3 Bold for the main title and 15.5\,pt Regular for the subtitle.
 Long main titles scale down to 20 or 19\,pt.
@@ -75,11 +82,11 @@ Sections~\ref{sec:colours} to~\ref{sec:contributors}; it does not change the pag
 
 \clearpage
 \section{Headings and text}\label{sec:text}
-Section numbers hang in the left margin, so every heading and every line of text start at the same edge.
-Paragraphs are separated by a small space instead of an indent.
+Section numbers align with the left edge of the text. Section and subsection headings
+use bold serif type at 12.5 and 10.8\,pt, respectively.
 \subsection{A subsection heading}
-Body text is set in 11\,pt Times with about 104 characters per line, close to most single-column reports
-of large language models. The \texttt{pagella} option switches to Palatino.\footnote{Footnotes use the
+Text is set in 10.3\,pt TeX Gyre Pagella with a 12.4\,pt baseline distance. Paragraphs
+are separated by 4.4\,pt. Use the \texttt{times} option for Times.\footnote{Footnotes use the
 standard \texttt{\textbackslash footnote} command.}
 
 \paragraph{Running titles.}
@@ -87,18 +94,23 @@ Reports and research papers share a centred 8.5\,pt XCharter running title in da
 (\texttt{\#3F4B59}) above a 0.4\,pt pale blue rule. Use \verb|\ERNIEsetup{running-title={Short title}}|
 to shorten the running title without changing the first page or PDF metadata.
 
+\paragraph{Citation links.}
+Follow \citet{hoffmann2022training} to the bibliography. Click the page number at the end of the
+entry to return to this example.
+
 \subsubsection{A subsubsection heading}
 \paragraph{Run-in heading.} The fourth level runs into its paragraph.
 \begin{contributions}
-\item The \texttt{contributions} list numbers short items with circled figures.
+\item The \texttt{contributions} environment numbers each item.
 \item Use it for the list of contributions in the introduction.
 \end{contributions}
 
 \clearpage
 \section{Colours}\label{sec:colours}
 \begin{table}[H]
-\caption{Named colours from \texttt{ernie-kit.sty}. The plot colours \texttt{ernie1} to \texttt{ernie6} are used
-in this order by the pgfplots styles and by \texttt{ernie.mplstyle}.}
+\ERNIEcaption{Colour palette for tables and plots.}
+  {The pgfplots styles and \texttt{ernie.mplstyle} use \texttt{ernie1} to \texttt{ernie6}
+  in the order shown.}
 \label{tab:colours}
 \centering
 \begin{tabular}{@{}cll@{\hspace{3em}}cll@{}}
@@ -119,13 +131,18 @@ in this order by the pgfplots styles and by \texttt{ernie.mplstyle}.}
 
 \clearpage
 \section{Tables}\label{sec:tables}
-Captions go above tables. \texttt{\textbackslash thd} sets a header and \texttt{\textbackslash subhead} a
+Place captions above tables and below figures. With \verb|\ERNIEcaption{Finding.}{Details.}|,
+the first argument is bold and also appears in the list of figures or tables. The second argument
+can be empty. The standard \verb|\caption| command remains available.
+
+\texttt{\textbackslash thd} sets a header and \texttt{\textbackslash subhead} a
 second header row. \texttt{\textbackslash best} and \texttt{\textbackslash second} mark the two best scores
 in a column, \texttt{\textbackslash ernierow} shades the row of the model the report is about, and
 \texttt{\textbackslash up} and \texttt{\textbackslash down} give the change from a reference model.
 \begin{table}[H]
-\caption{An illustrative results table. Bold marks the best score in a column, underline the second best.
-The arrows give the change from ERNIE-X~Base.}
+\ERNIEcaption{ERNIE-X has the highest average score in this example.}
+  {Bold marks the best score in each column and underlining marks the second best.
+  Arrows show changes from ERNIE-X~Base.}
 \label{tab:results}
 \centering
 \begin{tabular}{@{}w{l}{.25\linewidth}*{4}{w{r}{.15\linewidth}}@{}}
@@ -161,7 +178,8 @@ the same colours and sizes and embeds TrueType fonts, which conference checkers 
 \legend{ERNIE-X, Model A, Model B}
 \end{axis}
 \end{tikzpicture}
-\caption{The \texttt{ernie bars} style, with the numbers of Table~\ref{tab:results}.}
+\ERNIEcaption{ERNIE-X leads on reasoning and coding.}
+  {The \texttt{ernie bars} style shows three models from Table~\ref{tab:results}.}
 \label{fig:bars}
 \end{figure}
 \begin{figure}[H]
@@ -174,7 +192,8 @@ the same colours and sizes and embeds TrueType fonts, which conference checkers 
 \legend{ERNIE-X, Baseline}
 \end{axis}
 \end{tikzpicture}
-\caption{The \texttt{ernie} style for line plots.}
+\ERNIEcaption{ERNIE-X has lower loss at every plotted checkpoint.}
+  {The \texttt{ernie} style highlights ERNIE-X in blue.}
 \label{fig:lines}
 \end{figure}
 
@@ -204,10 +223,11 @@ longer length of either pair.
 
 \clearpage
 \section{Contributors}\label{sec:contributors}
-\texttt{\textbackslash ERNIEcontributorgroup} takes a heading and a comma-separated list of names and sorts
-them by family name, the last word of each name; the \texttt{nosort} option keeps the given order.
-\texttt{\textbackslash ERNIEcontributors[3]} sets all groups in three columns. The names below are
-historical mathematicians and computer scientists, used as placeholders.
+The command \verb|\ERNIEcontributorgroup| takes a heading and a comma-separated list of names.
+By default, it sorts names by the last word. Use \texttt{nosort} to preserve the order you supply.
+
+Use \verb|\ERNIEcontributors[3]| to print the groups in three columns. The names below are examples.
+
 \ERNIEcontributorgroup[nosort]{Project leads}{Ada Lovelace, Alan Turing}
 \ERNIEcontributorgroup{Core contributors}{Grace Hopper, Claude Shannon, John von Neumann, Edsger Dijkstra,
   Emmy Noether, Shiing-Shen Chern}
@@ -216,11 +236,11 @@ historical mathematicians and computer scientists, used as placeholders.
 \ERNIEcontributors[3]
 
 \clearpage
-\section{References}\label{sec:references}
-Citations are author--year by default: \citet{kaplan2020scaling} for a citation in the text and
-\citep{vaswani2017attention,hoffmann2022training} in parentheses. \texttt{\textbackslash
-setcitestyle\{numbers,square\}} switches to numbers. In a report, each reference ends with the pages that
-cite it; \citet{hoffmann2022training} is cited again here so that its entry lists two pages.
+\section{Citation styles}\label{sec:references}
+The default author--year style supports both textual citations such as \citet{kaplan2020scaling}
+and parenthetical citations \citep{vaswani2017attention}. Use \verb|\setcitestyle{numbers,square}|
+for numeric citations. The entry for \citet{hoffmann2022training} links to both this page and the
+example in Section~\ref{sec:text}.
 
 \begin{thebibliography}{3}
 \bibitem[Hoffmann et~al.(2022)]{hoffmann2022training}

@@ -35,7 +35,7 @@ DeepSeek、NVIDIA、MiniMax、小米、快手 KwaiKAT、阶跃和字节 Seed 的
 <td align="center" valign="top"><b><a href="templates/deepmind-style">deepmind-style</a></b><br><sub>DeepMind · DeepSeek · NVIDIA</sub><br><sub>CC BY-SA 4.0</sub><br><br><a href="https://www.overleaf.com/docs?snip_uri=https://github.com/sjy1203/awesome-paper-template/releases/latest/download/deepmind-style.zip&engine=pdflatex"><img alt="在 Overleaf 打开" src="https://img.shields.io/badge/Open%20in-Overleaf-47A141?style=flat-square&labelColor=0b1020&logo=overleaf&logoColor=white"></a><br><sub><a href="https://github.com/sjy1203/awesome-paper-template/releases/latest/download/deepmind-style.zip">zip</a> · <a href="templates/deepmind-style">文件</a></sub></td>
 <td align="center" valign="top"><b><a href="templates/meta-style">meta-style</a></b><br><sub>Meta · Llama 3 · 字节 Seed</sub><br><sub>MIT</sub><br><br><a href="https://www.overleaf.com/docs?snip_uri=https://github.com/sjy1203/awesome-paper-template/releases/latest/download/meta-style.zip&engine=pdflatex"><img alt="在 Overleaf 打开" src="https://img.shields.io/badge/Open%20in-Overleaf-47A141?style=flat-square&labelColor=0b1020&logo=overleaf&logoColor=white"></a><br><sub><a href="https://github.com/sjy1203/awesome-paper-template/releases/latest/download/meta-style.zip">zip</a> · <a href="templates/meta-style">文件</a></sub></td>
 <td align="center" valign="top"><b><a href="templates/qwen-style">qwen-style</a></b><br><sub>Qwen · 通义 · ERNIE 5.0</sub><br><sub>MIT</sub><br><br><a href="https://www.overleaf.com/docs?snip_uri=https://github.com/sjy1203/awesome-paper-template/releases/latest/download/qwen-style.zip&engine=pdflatex"><img alt="在 Overleaf 打开" src="https://img.shields.io/badge/Open%20in-Overleaf-47A141?style=flat-square&labelColor=0b1020&logo=overleaf&logoColor=white"></a><br><sub><a href="https://github.com/sjy1203/awesome-paper-template/releases/latest/download/qwen-style.zip">zip</a> · <a href="templates/qwen-style">文件</a></sub></td>
-<td align="center" valign="top"><b><a href="templates/ernie-style">ernie-style</a></b><br><sub>ERNIE 个人优化版 · 2026-12-16 · 技术报告 · 会议论文</sub><br><sub>MIT</sub><br><br><a href="https://www.overleaf.com/docs?snip_uri=https://github.com/sjy1203/awesome-paper-template/releases/latest/download/ernie-style.zip&engine=pdflatex"><img alt="在 Overleaf 打开" src="https://img.shields.io/badge/Open%20in-Overleaf-47A141?style=flat-square&labelColor=0b1020&logo=overleaf&logoColor=white"></a><br><sub><a href="https://github.com/sjy1203/awesome-paper-template/releases/latest/download/ernie-style.zip">zip</a> · <a href="templates/ernie-style">文件</a></sub></td>
+<td align="center" valign="top"><b><a href="templates/ernie-style">ernie-style</a></b><br><sub>ERNIE 个人优化版 · 2026-12-17 · 技术报告 · 会议论文</sub><br><sub>MIT</sub><br><br><a href="https://www.overleaf.com/docs?snip_uri=https://github.com/sjy1203/awesome-paper-template/releases/latest/download/ernie-style.zip&engine=pdflatex"><img alt="在 Overleaf 打开" src="https://img.shields.io/badge/Open%20in-Overleaf-47A141?style=flat-square&labelColor=0b1020&logo=overleaf&logoColor=white"></a><br><sub><a href="https://github.com/sjy1203/awesome-paper-template/releases/latest/download/ernie-style.zip">zip</a> · <a href="templates/ernie-style">文件</a></sub></td>
 <td align="center" valign="top"><b><a href="templates/arxiv-style">arxiv-style</a></b><br><sub>Kimi · 美团 LongCat</sub><br><sub>MIT</sub><br><br><a href="https://www.overleaf.com/docs?snip_uri=https://github.com/sjy1203/awesome-paper-template/releases/latest/download/arxiv-style.zip&engine=pdflatex"><img alt="在 Overleaf 打开" src="https://img.shields.io/badge/Open%20in-Overleaf-47A141?style=flat-square&labelColor=0b1020&logo=overleaf&logoColor=white"></a><br><sub><a href="https://github.com/sjy1203/awesome-paper-template/releases/latest/download/arxiv-style.zip">zip</a> · <a href="templates/arxiv-style">文件</a></sub></td>
 </tr>
 </table>
@@ -123,7 +123,7 @@ latexmk -pdf main.tex
 
 每个模板文件夹的 README 里有完整的命令和选项；qwen-style 还有链接颜色 `qslink`、`qsgray`。
 
-`ernie-style`（个人优化版，2026-12-16）是一套单独的类文件，有 `report` 和 `conference` 两种文档类型（见它的 [README](templates/ernie-style/README.md)）：
+`ernie-style`（个人优化版，2026-12-17）是一套单独的类文件，有 `report` 和 `conference` 两种文档类型（见它的 [README](templates/ernie-style/README.md)）：
 
 | 想改的 | ernie-style |
 |---|---|
@@ -133,6 +133,7 @@ latexmk -pdf main.tex
 | 颜色 | `Deep`、`Accent`、`Azure`、`Vermilion`、`Cobalt`（在 `ernie-kit.sty`） |
 | 链接、通讯作者 | `\ERNIEauthor[lead=..., corresponding=...]{Name}{1}`、`\ERNIEsetup{project-url=..., code-url=...}` |
 | 报告封面 | `\ERNIEsetup{date={4 February 2026}, version={v1}, report-logo=auto}`；`\ERNIEcoverbenchmarks{Model}{\ERNIEbenchmark{Task}{score}{peers}}{note}` 在摘要下加榜单 |
+| 正文、目录、图注 | 默认 10.3 pt Pagella（`times` 换成 Times）；三级衬线目录（`\setcounter{tocdepth}{2}` 改为两级）；`\ERNIEcaption{主要发现。}{补充说明。}` 加粗图注第一句，图表目录只列这一句 |
 
 日期请自己写死。用 `\today` 的模板印出来的是 PDF 编译那天，而 arXiv 会重新编译：有篇报告 7 月提交，
 arXiv 上的 PDF 页眉却是 9 月的日期。

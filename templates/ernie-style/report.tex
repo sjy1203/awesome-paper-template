@@ -29,7 +29,7 @@
 
 % The body table reads the same scores as the cover chart.
 \ExplSyntaxOn
-\newcommand{\scoreRow}[3]{#1 & \clist_use:nn {#3}{&} & \textcolor{Accent}{\textbf{#2}} \\}
+\newcommand{\scoreRow}[3]{#1 & \clist_use:nn {#3}{&} & \textbf{#2} \\}
 \ExplSyntaxOff
 
 \begin{document}
@@ -53,8 +53,8 @@ ZebraLogic test programming and logical reasoning, respectively. IFEval measures
 well models follow instructions, while ACEBench-en evaluates tool use in English.
 
 \begin{table}[H]
-\caption{Scores for five post-trained models, drawn from \sourcetable.
-Higher scores are better within each row.}
+\ERNIEcaption{ERNIE~5.0 ranks first on SimpleQA and ACEBench-en.}
+  {Scores for the five post-trained models come from \sourcetable. Higher scores are better within each row.}
 \label{tab:scores}
 \centering
 \setlength{\tabcolsep}{0pt}

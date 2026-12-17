@@ -57,7 +57,8 @@ at a time and pad each pair to the length of its longer member. A pair with leng
     \node[anchor=west,text=Slate] at (\x,\y) {\(+\amount\)};
   }
 \end{tikzpicture}
-\caption{Two pairings of the same four sequences. Filled cells are input tokens. Outlined cells and the count beside each pair show the required padding.}
+\ERNIEcaption{Pairing sequences by length halves the padding in this example.}
+  {Filled cells represent input tokens. Outlined cells show the padding required by each pair.}
 \label{fig:pairs}
 \end{figure}
 
@@ -66,7 +67,8 @@ Figure~\ref{fig:pairs} lets us count the empty positions directly. In Table~\ref
 the denominator of the padding fraction includes both input tokens and padding.
 The highlighted row has the smaller fraction.
 \begin{table}[H]
-\caption{Position counts for the two orders. Bold values indicate less padding.}
+\ERNIEcaption{The padding fraction falls from 22.2\% to 12.5\%.}
+  {Both orders contain the same 14 input tokens.}
 \label{tab:counts}
 \centering
 \setlength{\tabcolsep}{.0125\linewidth}

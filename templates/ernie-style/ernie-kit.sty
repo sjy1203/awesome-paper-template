@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{ernie-kit}[2026/12/15 v2.0 ERNIE colours, table marks, plot styles and contributor lists]
+\ProvidesPackage{ernie-kit}[2026/12/17 v2.1 ERNIE colours, table marks, plot styles and contributor lists]
 % ernie.cls loads this file. It also works on its own inside other templates (ACL, ICLR, NeurIPS):
 % it defines colours and commands and leaves the page layout and fonts alone.
 \RequirePackage{xcolor}
@@ -30,6 +30,11 @@
 \colorlet{ernie6}{Vermilion}
 \definecolor{ernieup}{HTML}{1E8A5A}
 \colorlet{erniedown}{Vermilion}
+
+% The author marks the lead explicitly so decimal points and abbreviations are safe.
+% Only the lead goes into the list of figures or tables.
+\newcommand{\ERNIEcaption}[2]{%
+  \caption[#1]{\textbf{#1}\IfBlankF{#2}{\space#2}}}
 
 % Table headers and marks
 \providecommand\ernie@sb{\bfseries}
@@ -118,7 +123,7 @@
 \cs_new_protected:Npn \__ernie_group:nnn #1#2#3
   {
     \par \addvspace { 9pt plus 2pt }
-    { \sffamily \ernie@sb \fontsize { 10.5 } { 13 } \selectfont \color { Deep } #1 \par }
+    { \rmfamily \bfseries \fontsize { 10.3 } { 13.3 } \selectfont \color { black } #1 \par }
     \nopagebreak \vspace { 2pt }
     \begin { multicols } {#3}
       \raggedright \fontsize { 9.8 } { 12.4 } \selectfont

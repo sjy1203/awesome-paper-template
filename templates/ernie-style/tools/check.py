@@ -71,11 +71,45 @@ ONE_PAGE = replace(r"\end{titlepanel}", r"""\end{titlepanel}
 \ifnum\value{page}=2\else\errmessage{Expected a one-page cover}\fi""")
 
 
+# The third level should fill a second contents page. Hiding it should restore one page.
+TOC_SAMPLE = r"""\end{titlepanel}
+\section{Evaluation}\label{sample-start}
+\subsection{Benchmark results}
+\subsubsection{Comparing several models on long sequences with a shared evaluation protocol and a fixed inference budget}
+""" + "".join(r"\subsubsection{Task " + str(i) + "}\n" for i in range(1, 46)) + r"""
+\appendix
+\section{Scoring rules}
+\end{document}"""
+
+
+def contents_case(depth):
+    return chain(documentclass("report"), preamble(r"\setcounter{tocdepth}{2}" if depth == 2 else ""),
+                 lambda s: s.split(r"\end{titlepanel}", 1)[0] + TOC_SAMPLE)
+
+
+# A decimal in the lead must not end it early. Details stay out of the lists.
+CAPTION_SAMPLE = r"""\clearpage
+\begin{figure}[H]
+\centering\rule{40pt}{8pt}
+\ERNIEcaption{Padding drops to 12.5\% in the sorted batch.}{Supplementary details.}
+\label{fig:test-caption}
+\end{figure}
+\begin{table}[H]
+\ERNIEcaption{Empty detail test.}{}
+\centering\begin{tabular}{lr}Tokens & 14\end{tabular}
+\end{table}
+See Figure~\ref{fig:test-caption}.
+\listoffigures
+\listoftables
+\end{document}"""
+
+
 # Apply each configuration to the active class regardless of the example selected in main.tex.
 CASES = [
     ("report", "main.tex", documentclass()),
     ("conference", "main.tex", documentclass("conference")),
     ("pagella", "main.tex", documentclass("report,pagella")),
+    ("times", "main.tex", documentclass("report,times")),
     ("conference-toc-backrefs", "main.tex", documentclass("conference,toc,backrefs")),
     ("joint-authors", "main.tex", chain(documentclass("conference"),
         active(r"\\input\{authors(?:-collaboration)?\}", lambda _: r"\input{authors-collaboration}"))),
@@ -116,6 +150,9 @@ CASES = [
                 + r"\end{abstract}"), ONE_PAGE)),
     ("report-score-tagged", "report.tex", replace("% \\DocumentMetadata{", "\\DocumentMetadata{")),
     ("manual", "manual.tex", None),
+    ("caption-lists", "main.tex", replace(r"\end{document}", CAPTION_SAMPLE)),
+    ("toc-three-levels", "report.tex", contents_case(3)),
+    ("toc-two-levels", "report.tex", contents_case(2)),
 ]
 CASES.append(("report-example", "report.tex", None))
 
@@ -126,8 +163,11 @@ KIT_ONLY = r"""\documentclass{article}
 \pgfplotsset{compat=1.18}
 \usepackage{ernie-kit}
 \begin{document}
+\begin{table}
+\ERNIEcaption{Example scores.}{Higher scores are better.}
 \begin{tabular}{lrr}\toprule \thd{Model} & \thd{A} & \thd{B}\\ \midrule
 Model A & 74.0 & \second{60.4}\\ \ernierow ERNIE-X & \best{78.3}\,\up{5.2} & \best{63.8}\,\down{0.4}\\ \bottomrule\end{tabular}
+\end{table}
 
 \begin{tikzpicture}\begin{axis}[ernie bars, symbolic x coords={A,B}]
 \addplot coordinates {(A,78.3) (B,63.8)};\addplot coordinates {(A,74.0) (B,60.4)};\end{axis}\end{tikzpicture}
@@ -158,6 +198,17 @@ def run(name, main, edit, workdir):
     log_file = d / Path(main).with_suffix(".log")
     log = log_file.read_text(errors="replace") if log_file.exists() else ""
     problems = sorted(set(m.group(0)[:120] for m in PROBLEMS.finditer(log)))
+    if name in ("toc-three-levels", "toc-two-levels"):
+        aux = d / Path(main).with_suffix(".aux")
+        expected = "4" if name == "toc-three-levels" else "3"
+        if not aux.exists() or (r"\newlabel{sample-start}{{1}{" + expected + "}") not in aux.read_text():
+            problems.append(f"Expected the first section on page {expected}")
+    if name == "caption-lists":
+        for suffix, lead in ((".lof", "in the sorted batch."), (".lot", "Empty detail test.")):
+            path = d / Path(main).with_suffix(suffix)
+            entries = path.read_text() if path.exists() else ""
+            if lead not in entries or "Supplementary details" in entries:
+                problems.append(f"Expected only the caption lead in {suffix}")
     tags = log.count("Package tagpdf Warning")
     ok = r.returncode == 0 and not problems
     note = f"  ({tags} tagging warnings)" if tags else ""

@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ernie}[2026/12/17 v2.9 ERNIE technical reports and research papers]
+\ProvidesClass{ernie}[2026/12/18 v2.9.1 ERNIE technical reports and research papers]
 % Types:   report (default): cover page, contents page, back-references in the bibliography.
 %          conference: research papers and arXiv versions of conference papers; the text starts on page 1.
 % Options: pagella (default) or times body text; toc / notoc and backrefs / nobackrefs override the type;
@@ -65,19 +65,25 @@
 
 \newif\iferniemotif
 \erniemotiftrue
-\newcommand{\erniepublication}{}
-\newcommand{\ernieorg}{}
-\newcommand{\ernietype}{}
-\newcommand{\erniedate}{}
-\newcommand{\ernieversion}{}
-\newcommand{\erniepartner}{}
+% Match \ifx ... \@empty even on kernels where \newcommand defines long macros.
+\let\erniepublication\@empty
+\let\ernieorg\@empty
+\let\ernietype\@empty
+\let\erniedate\@empty
+\let\ernieversion\@empty
+\let\erniepartner\@empty
 \newcommand{\ernie@reportlogo}{auto}
-\newcommand{\ernieshort}{}
-\newcommand{\ernieproject}{}
-\newcommand{\erniecode}{}
+\let\ernieshort\@empty
+\let\ernieproject\@empty
+\let\erniecode\@empty
 \newcommand{\ernieinternnote}{Work done during an internship at Baidu.}
+% Single-file shortcut. For arXiv, partner-logos accepts explicit graphics in the manuscript.
+\newcommand{\ernie@partnerfile}{%
+  \includegraphics[width=.43\textwidth,height=23.6pt,keepaspectratio,alt={Partner logo}]}
 \pgfkeys{/ernie/.is family,/ernie,
-  partner-logo/.store in=\erniepartner, running-title/.store in=\ernieshort,
+  partner-logo/.code={\IfBlankTF{#1}{\let\erniepartner\@empty}{\def\erniepartner{\ernie@partnerfile{#1}}}},
+  partner-logos/.store in=\erniepartner,
+  running-title/.store in=\ernieshort,
   report-logo/.is choice,
   report-logo/auto/.code={\def\ernie@reportlogo{auto}},
   report-logo/symbol/.code={\def\ernie@reportlogo{symbol}},
@@ -407,7 +413,7 @@
   \sbox{\erniewordmark}{\ifernie@haslogo
     \includegraphics[height=23.5pt,alt={ERNIE}]{\ernie@logofile}\else\ernie@placeholderlogo\fi}%
   \ifx\erniepartner\@empty\else
-    \sbox{\erniepartnerbox}{\includegraphics[width=.43\textwidth,height=23.6pt,keepaspectratio,alt={Partner logo}]{\erniepartner}}%
+    \sbox{\erniepartnerbox}{\erniepartner}%
   \fi}
 % One title scale for papers and reports. A paper keeps the subtitle separator.
 \newcommand{\ernie@titlepunct}{\ifernie@report\else\ifx\ernie@subtitle\@empty\else:\fi\fi}

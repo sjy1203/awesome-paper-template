@@ -9,15 +9,29 @@ folder stays clean. Exit status 1 if any case has an error, an overfull box or a
 """
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FILES = ["ernie.cls", "ernie-kit.sty", "ernie.mplstyle"] + sorted(p.name for p in ROOT.glob("*.tex"))
 OPTIONAL_DIRS = ["logos", "figures"]  # copied when present; this repository ships neither
 CLASS = r"\\documentclass(?:\[[^\]\n]*\])?\{ernie\}"
+
+
+def write_png(path):
+    """Write a 1x1 white PNG where a case needs a graphic this repository does not ship."""
+    def chunk(tag, data):
+        return (struct.pack(">I", len(data)) + tag + data
+                + struct.pack(">I", zlib.crc32(tag + data) & 0xffffffff))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(b"\x89PNG\r\n\x1a\n"
+                     + chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 0))
+                     + chunk(b"IDAT", zlib.compress(b"\x00\xff\xff\xff"))
+                     + chunk(b"IEND", b""))
 
 
 def active(pattern, transform):
@@ -113,6 +127,18 @@ CASES = [
     ("conference-toc-backrefs", "main.tex", documentclass("conference,toc,backrefs")),
     ("joint-authors", "main.tex", chain(documentclass("conference"),
         active(r"\\input\{authors(?:-collaboration)?\}", lambda _: r"\input{authors-collaboration}"))),
+    ("conference-explicit-logos", "main.tex", chain(documentclass("conference"), preamble(r"""
+\ERNIEsetup{partner-logos={%
+  \includegraphics[height=12pt]{logos/ernie.png}\hspace{8pt}%
+  \includegraphics[height=12pt]{logos/ernie.png}}}
+\makeatletter
+\AtBeginDocument{%
+  \ifdim\wd\erniepartnerbox>0pt\else\errmessage{Partner logos missing}\fi
+  \ifx\ernieshort\@empty\else\errmessage{Unexpected running title override}\fi
+  \ifx\ernieproject\@empty\else\errmessage{Unexpected project link}\fi
+  \ifx\erniecode\@empty\else\errmessage{Unexpected code link}\fi
+  \ifx\ernieversion\@empty\else\errmessage{Unexpected version}\fi}
+\makeatother"""))),
     ("report-notoc", "main.tex", documentclass("report,notoc")),
     ("report-full-logo", "main.tex", chain(documentclass("report"),
         preamble(r"\ERNIEsetup{report-logo=full,motif=false}"))),
@@ -189,6 +215,8 @@ def run(name, main, edit, workdir):
     for name_dir in OPTIONAL_DIRS:
         if (ROOT / name_dir).is_dir():
             shutil.copytree(ROOT / name_dir, d / name_dir)
+    if name == "conference-explicit-logos" and not (d / "logos/ernie.png").exists():
+        write_png(d / "logos/ernie.png")  # the case's explicit logo; this repository ships none
     if name == "kit-only":
         (d / main).write_text(KIT_ONLY)
     elif edit:

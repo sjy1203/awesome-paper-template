@@ -9,9 +9,9 @@
 </tr>
 </table>
 
-`ernie.cls` (personal edition, 2026-12-17): ERNIE technical reports and research papers, A4 single column, 11 pt body text, TeX Gyre Pagella by default (option `times` for Times). The report type has a standalone cover with an optional benchmark chart, a three-level serif contents page and back-references; the conference type starts on page 1. This is a personal optimisation of the ERNIE template; for the plain ERNIE 5.0 report cover see `variant-ernie.tex` in `qwen-style`. Colours, table marks, plot styles and contributor lists are in `ernie-kit.sty`, which also works inside ACL, ICLR and other conference templates. Licence: MIT. No ERNIE logo is included: put your own logo at `logos/ernie.pdf` (or `.png`), otherwise a `YOUR LOGO` box stands in for the wordmark. `tools/sync_paper.py` copies the shared class and style files into a research paper that uses this template.
+`ernie.cls` (personal edition, 2026-12-18): ERNIE technical reports and research papers, A4 single column, 11 pt body text, TeX Gyre Pagella by default (option `times` for Times). The report type has a standalone cover with an optional benchmark chart, a three-level serif contents page and back-references; the conference type starts on page 1. This is a personal optimisation of the ERNIE template; for the plain ERNIE 5.0 report cover see `variant-ernie.tex` in `qwen-style`. Colours, table marks, plot styles and contributor lists are in `ernie-kit.sty`, which also works inside ACL, ICLR and other conference templates. Licence: MIT. No ERNIE logo is included: put your own logo at `logos/ernie.pdf` (or `.png`), otherwise a `YOUR LOGO` box stands in for the wordmark. `tools/sync_paper.py` copies the shared class and style files into a research paper that uses this template.
 
-`ernie.cls`（个人优化版，2026-12-17）：ERNIE 技术报告和研究论文的模板，A4 单栏、11 pt 正文，默认 10.3 pt TeX Gyre Pagella（`times` 选项切换为 Times）。`report` 类型有独立封面（可带榜单）、三级衬线目录和引用页码，`conference` 类型从第 1 页直接开始。本模板是在 ERNIE 模板基础上的个人优化版；只需要 ERNIE 5.0 报告的封面版式时，见 `qwen-style` 的 `variant-ernie.tex`。配色、表格标记、作图样式和贡献者名单在 `ernie-kit.sty`，后者也能在 ACL、ICLR 等会议模板里使用。许可：MIT。仓库不含 ERNIE 标识：把标识放成 `logos/ernie.pdf`（或 `.png`）就会使用它；没有时显示 YOUR LOGO 占位框。`tools/sync_paper.py` 可把公共的类文件和样式文件同步到使用本模板的研究论文。
+`ernie.cls`（个人优化版，2026-12-18）：ERNIE 技术报告和研究论文的模板，A4 单栏、11 pt 正文，默认 10.3 pt TeX Gyre Pagella（`times` 选项切换为 Times）。`report` 类型有独立封面（可带榜单）、三级衬线目录和引用页码，`conference` 类型从第 1 页直接开始。本模板是在 ERNIE 模板基础上的个人优化版；只需要 ERNIE 5.0 报告的封面版式时，见 `qwen-style` 的 `variant-ernie.tex`。配色、表格标记、作图样式和贡献者名单在 `ernie-kit.sty`，后者也能在 ACL、ICLR 等会议模板里使用。许可：MIT。仓库不含 ERNIE 标识：把标识放成 `logos/ernie.pdf`（或 `.png`）就会使用它；没有时显示 YOUR LOGO 占位框。`tools/sync_paper.py` 可把公共的类文件和样式文件同步到使用本模板的研究论文。
 
 ## 使用指南
 
@@ -141,7 +141,7 @@
 - 结果表格：`\best{...}` 标最好的分数（加粗），`\second{...}` 标第二（下划线），行首写 `\ernierow` 给本文模型那一行加底色，`\up{2.3}` 和 `\down{0.4}` 在分数后面标出相对基线的升降。其他重点行仍可用 `\rowcolor{pcoolL}` 或 `\rowcolor{pwarmL}`。
 - 作图：加载 `pgfplots` 后，坐标轴选项里写 `ernie`（折线图）或 `ernie bars`（柱状图），配色、字号和网格就和正文一致。第一组数据用品牌蓝，其余模型用灰色。matplotlib 用 `plt.style.use("ernie.mplstyle")`，颜色顺序相同，默认图宽等于正文宽，并且嵌入 TrueType 字体，会议的格式检查不会因为 Type 3 字体报错。颜色名见样式手册第 3 节。
 - 表题放在表格上方，图注放在插图下方。`\ERNIEcaption{主要发现。}{补充说明。}` 将第一句加粗，第二部分用常规字重。图表目录只列第一部分。第二部分可以留空 `{}`，也可以继续使用原生 `\caption`。
-- 可将论文插图放入 `figures/`，通过 `\includegraphics[width=\linewidth]{figure.pdf}` 插入。模板自带 `algorithm` 浮动体，有标题和横线样式。在导言区加载 `algorithm`（常配合 `algpseudocode`）时会自动套用这套样式；加载 `algorithm2e` 时保留它自己的环境。要让其他宏包定义 `algorithm`，写 `\documentclass[noalgorithm]{ernie}`。
+- 可将论文插图放入 `figures/`，通过 `\includegraphics[width=\linewidth]{figures/figure.pdf}` 插入。模板自带 `algorithm` 浮动体，有标题和横线样式。在导言区加载 `algorithm`（常配合 `algpseudocode`）时会自动套用这套样式；加载 `algorithm2e` 时保留它自己的环境。要让其他宏包定义 `algorithm`，写 `\documentclass[noalgorithm]{ernie}`。
 - 贡献者名单使用黑色衬线粗体作分组标题。用 `\ERNIEcontributorgroup{Core Contributors}{Name One, Name Two, ...}` 按角色分组，组内按姓（名字的最后一个词）自动排序；加 `[nosort]` 保持原顺序。`\ERNIEcontributors[3]` 按三栏排出所有分组。
 - `contributions` 提供带阿拉伯数字编号的短列表。`appendixguide` 采用黑色衬线体，每行三列，`\appentry{标签}{短标题}` 自动填入小节号、页码和链接。用 `&` 分列，末行不足三列时留空相应单元格。
 - 已加载 `natbib`。如果使用 BibTeX，请添加 `references.bib`，启用 `main.tex` 末尾的 `\bibliographystyle{plainnat}` 和 `\bibliography{references}`，以 `\citet{key}` 或 `\citep{key}` 引用文献。手写 `thebibliography` 时，条目之间要空一行，否则“被引用页码”无法识别条目结尾。
@@ -153,7 +153,7 @@
 ## 维护模板
 
 - 版式在 `ernie.cls` 中维护；配色、表格标记、作图样式和贡献者名单在 `ernie-kit.sty`，后者也提供图表说明命令，可在会议模板中单独使用。matplotlib 样式在 `ernie.mplstyle`。标题、元数据和个别设置放在所选主文件的导言区，署名放在对应的作者文件中。
-- 修改样式后，在本地运行 `python3 tools/check.py`。它会在临时目录里按 30 种配置各编译一次（两种文档类型、两种字体、联合署名、定理、algorithm2e、标题换行、长摘要、榜单并列名次与自定义量程、数字引用、两级和三级目录分页、图表目录与图注、带标签 PDF、样式手册、会议模板里单独用 `ernie-kit.sty` 等），有错误、溢出的行或未解析的引用就报 FAIL。再打开 `manual.tex` 的 PDF 看一遍首页标识与邮箱、内页页眉、表格底色和附录跳转。论文示例默认保留 `\input{authors}`。
+- 修改样式后，在本地运行 `python3 tools/check.py`。它会在临时目录里按 31 种配置各编译一次（两种文档类型、两种字体、联合署名、多标识与空白页脚字段、定理、algorithm2e、标题换行、长摘要、榜单并列名次与自定义量程、数字引用、两级和三级目录分页、图表目录与图注、带标签 PDF、样式手册、会议模板里单独用 `ernie-kit.sty` 等），有错误、溢出的行或未解析的引用就报 FAIL。再打开 `manual.tex` 的 PDF 看一遍首页标识与邮箱、内页页眉、表格底色和附录跳转。论文示例默认保留 `\input{authors}`。
 
 ### 让研究论文跟随模板更新
 
@@ -170,6 +170,20 @@ python3 tools/sync_paper.py ../paper --apply
 
 第一条命令只比较文件，有差异时列出文件名并返回 1。第二条会用模板中的版本覆盖有差异的公共文件，保留论文正文、参考文献、插图和合作方标识。工具只操作本地目录，不提交或推送。同步后，在论文目录运行 `latexmk -pdf main.tex`，检查分页和宽表，再提交论文项目。
 
+## 从 Overleaf 导出 arXiv 投稿包
+
+1. 在论文项目中选择对应的主文件和 pdfLaTeX。保留主文件中的 `\pdfoutput=1` 和 `\usepackage{ernie-kit}`，方便 arXiv 的文件扫描器识别编译方式和本地样式。
+2. 插图使用相对项目根目录的完整路径，如 `\includegraphics{figures/result.pdf}`。为让扫描器识别合作方标识，使用下面的 `partner-logos` 写法，替换原有的 `partner-logo` 设置或自动探测代码。只有一个标识时删除间距和第二张图。没有合作方时省略这项设置。
+
+```tex
+\ERNIEsetup{partner-logos={%
+  \includegraphics[height=23.6pt]{logos/partner-a.png}\hspace{13pt}%
+  \includegraphics[height=23.6pt]{logos/partner-b.png}}}
+```
+
+3. 在 Overleaf 中从头编译，检查首页、页眉和引用。选择 **Submit → arXiv → Download project ZIP with submission files**。使用 BibTeX 时，导出包会带有编译得到的 `.bbl`，无需手动添加。
+4. 在 arXiv 的 **Review Files** 页面核对主文件、样式、图片及参考文献。若同时包含 `.bib` 和 `.bbl`，可以保留 `.bbl` 来使用 Overleaf 的参考文献，或让 arXiv 从完整的 `.bib` 重建。查看 arXiv 生成的 PDF，确认所有插图和引用正常。
+
 ## 发布前核对
 
-检查姓名顺序、机构、角色、邮箱、日期和外链。准备 arXiv 源码时保留主文件中的 `\pdfoutput=1`。使用 BibTeX 时，请将主文件对应的 `.bbl` 一起打包。长摘要或大团队请查看首页标题区是否完整，必要时缩短摘要或页眉。清除示例数据和未使用的合作方文件，重新编译并检查交叉引用。
+检查姓名顺序、机构、角色、邮箱、日期和外链。长摘要或大团队请查看首页标题区是否完整，必要时缩短摘要或页眉。清除示例数据和未使用的合作方文件，重新编译并检查交叉引用。
